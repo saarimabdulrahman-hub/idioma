@@ -3,7 +3,7 @@ export function Logo({ className = "" }: { className?: string }) {
     <span className={`inline-flex items-center gap-2 ${className}`}>
       {/* Book/globe icon */}
       <svg
-        className="w-8 h-8 sm:w-9 sm:h-9"
+        className="w-10 h-10 sm:w-12 sm:h-12"
         viewBox="0 0 40 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -42,7 +42,7 @@ export function Logo({ className = "" }: { className?: string }) {
         </defs>
       </svg>
       {/* Brand name */}
-      <span className="font-extrabold tracking-tight text-white">
+      <span className="font-extrabold tracking-tight text-white text-2xl sm:text-3xl">
         <span className="text-red-500">Idi</span>
         <span className="text-white">oma</span>
       </span>

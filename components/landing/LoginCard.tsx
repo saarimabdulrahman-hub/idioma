@@ -46,7 +46,7 @@ export function LoginCard() {
       <div className="bg-zinc-900/50 backdrop-blur-2xl border border-zinc-800/40 rounded-3xl p-8 shadow-2xl shadow-black/30">
         {/* Logo + title */}
         <div className="text-center mb-8">
-          <Logo className="text-2xl scale-110" />
+          <Logo className="text-2xl" />
           <p className="text-zinc-500 text-sm mt-2">Welcome back</p>
         </div>
 
