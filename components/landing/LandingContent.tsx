@@ -17,6 +17,7 @@ export function LandingContent() {
   // Returning user
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -147,14 +148,24 @@ export function LandingContent() {
               required
               className={inputClass}
             />
-            <input
-              type="password"
-              placeholder={t("login.passwordPlaceholder")}
-              value={loginPassword}
-              onChange={(e) => setLoginPassword(e.target.value)}
-              required
-              className={inputClass}
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder={t("login.passwordPlaceholder")}
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                required
+                className={`${inputClass} pr-12`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 transition-colors text-xs font-medium"
+                tabIndex={-1}
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
             <div className="flex items-center justify-between text-xs pt-1">
               <label className="flex items-center gap-2 text-zinc-400 cursor-pointer">
                 <input type="checkbox" className="rounded border-zinc-600 bg-zinc-800 accent-red-600" />
