@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { LibraryBackground } from "@/components/landing/LibraryBackground";
-import { Hero } from "@/components/landing/Hero";
-import { LoginCard } from "@/components/landing/LoginCard";
+import { LandingContent } from "@/components/landing/LandingContent";
 import { Logo } from "@/components/landing/Logo";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 
@@ -25,8 +24,7 @@ export default function Home() {
         </div>
       </header>
 
-      <Hero />
-      <LoginCard />
+      <LandingContent />
     </div>
   );
 }

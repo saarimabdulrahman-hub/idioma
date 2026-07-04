@@ -108,18 +108,6 @@ export function LoginCard() {
             {loading ? t("login.signingIn") : t("login.signIn")}
           </button>
         </form>
-
-        <div className="mt-8 pt-6 border-t border-zinc-800/50 text-center">
-          <p className="text-sm text-zinc-500">
-            {t("login.newTo")}{" "}
-            <a
-              href={`/${locale}/signup`}
-              className="text-red-400 hover:text-red-300 font-semibold transition-colors ml-0.5"
-            >
-              {t("login.createAccount")}
-            </a>
-          </p>
-        </div>
       </div>
     </motion.div>
   );
