@@ -36,7 +36,7 @@ export function Hero() {
 
       <h1
         className="text-5xl sm:text-6xl md:text-7xl font-extrabold mb-6 leading-[1.08] tracking-tight"
-        style={{ fontFamily: "var(--font-playfair), serif" }}
+        style={{ fontFamily: "var(--font-sora), sans-serif" }}
       >
         Master any language.
         <br />
