@@ -21,8 +21,54 @@ export async function POST(req: NextRequest) {
   switch (event.type) {
     case "checkout.session.completed": {
       const session = event.data.object;
-      const { userId, planId, billingCycle } = session.metadata!;
+      const metadata = session.metadata!;
 
+      // Course purchase (one-time payment)
+      if (metadata.courseId) {
+        const { userId, courseId } = metadata;
+        const amount = (session as any).amount_total || 0;
+
+        await prisma.enrollment.create({
+          data: {
+            userId,
+            courseId,
+            price: amount,
+          },
+        });
+
+        // Add course vocab as SRS cards for the student
+        const course = await prisma.course.findUnique({
+          where: { id: courseId },
+          include: {
+            sections: {
+              include: { lessons: { include: { vocab: true } } },
+            },
+          },
+        });
+
+        if (course) {
+          const vocabPairs = course.sections
+            .flatMap((s) => s.lessons)
+            .flatMap((l) => l.vocab)
+            .map((v) => ({ front: v.word, back: v.translation }));
+
+          if (vocabPairs.length > 0) {
+            await prisma.sRSCard.createMany({
+              data: vocabPairs.map((v) => ({
+                userId,
+                front: v.front,
+                back: v.back,
+                dueDate: new Date(),
+                lastReview: new Date(),
+              })),
+            });
+          }
+        }
+        break;
+      }
+
+      // Subscription checkout
+      const { userId, planId, billingCycle } = metadata;
       await prisma.subscription.upsert({
         where: { userId },
         create: {
