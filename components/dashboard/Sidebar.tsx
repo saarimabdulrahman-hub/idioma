@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { Icon } from "@/components/ui/Icons";
+import { Logo } from "@/components/landing/Logo";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: "dashboard" as const },
@@ -21,11 +22,8 @@ export function Sidebar() {
 
   return (
     <aside className="w-64 bg-zinc-900/80 backdrop-blur-sm border-r border-zinc-800/50 flex flex-col min-h-screen">
-      <Link
-        href="/"
-        className="text-red-600 text-2xl font-extrabold px-6 py-5 border-b border-zinc-800/50 tracking-tight hover:text-red-500 transition-colors"
-      >
-        Idioma
+      <Link href="/" className="px-5 py-4 border-b border-zinc-800/50 block">
+        <Logo />
       </Link>
 
       <nav className="flex-1 px-3 py-4 space-y-0.5">
