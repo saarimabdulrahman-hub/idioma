@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { BackgroundImage } from "@/components/landing/BackgroundImage";
+import { LibraryBackground } from "@/components/landing/LibraryBackground";
 import { Hero } from "@/components/landing/Hero";
 import { LoginCard } from "@/components/landing/LoginCard";
 
 export default function Home() {
   return (
     <div className="relative min-h-screen overflow-hidden">
-      <BackgroundImage />
+      <LibraryBackground />
 
       {/* Header */}
       <header className="relative z-10 flex items-center justify-between px-6 lg:px-10 py-5">

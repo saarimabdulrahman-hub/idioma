@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { BackgroundImage } from "@/components/landing/BackgroundImage";
+import { LibraryBackground } from "@/components/landing/LibraryBackground";
 import { PlanSelector } from "@/components/auth/PlanSelector";
 
 export default function PlanPage() {
   return (
     <div className="relative min-h-screen">
-      <BackgroundImage />
+      <LibraryBackground />
       <header className="relative z-10 flex items-center justify-between px-8 py-4">
         <Link href="/" className="text-red-600 text-3xl font-bold tracking-tight">
           Idioma
