@@ -34,7 +34,10 @@ export function Hero() {
         14-day free trial — no credit card required
       </motion.div>
 
-      <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold mb-6 leading-[1.08] tracking-tight">
+      <h1
+        className="text-5xl sm:text-6xl md:text-7xl font-extrabold mb-6 leading-[1.08] tracking-tight"
+        style={{ fontFamily: "var(--font-playfair), serif" }}
+      >
         Master any language.
         <br />
         <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-rose-500">

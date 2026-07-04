@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Font Preview — Idioma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Outfit:wght@700;800&family=DM+Serif+Display&family=Playfair+Display:wght@700;800&family=Space+Grotesk:wght@700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #09090b; color: #fafafa; padding: 60px 40px; font-family: Inter, sans-serif; }
+    h1 { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; color: #666; margin-bottom: 60px; }
+    .sample { margin-bottom: 50px; border-bottom: 1px solid #1a1a1a; padding-bottom: 40px; }
+    .sample:last-child { border-bottom: none; }
+    .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #a3a3a3;
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .label .current {
+      background: #dc2626; color: white; font-size: 10px;
+      padding: 2px 8px; border-radius: 4px; letter-spacing: 1px;
+    }
+    .label .pick {
+      background: #16a34a; color: white; font-size: 10px;
+      padding: 2px 8px; border-radius: 4px; letter-spacing: 1px;
+    }
+    .hero {
+      font-size: clamp(40px, 7vw, 72px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .hero .accent {
+      background: linear-gradient(135deg, #f87171, #dc2626, #e11d48);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-s {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .hero-s .accent {
+      background: linear-gradient(135deg, #f87171, #dc2626, #e11d48);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .info { font-size: 13px; color: #666; margin-top: 8px; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 4px;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Font comparison — Idioma hero heading</h1>
+
+  <!-- 1. Inter (current) -->
+  <div class="sample">
+    <div class="label"><span class="badge current">CURRENT</span> Inter</div>
+    <div class="hero" style="font-family: Inter, sans-serif;">
+      Master any language.<br><span class="accent">At your own pace.</span>
+    </div>
+    <div class="info">Clean, neutral, safe. Everyone uses it.</div>
+  </div>
+
+  <!-- 2. Outfit -->
+  <div class="sample">
+    <div class="label">Outfit</div>
+    <div class="hero" style="font-family: Outfit, sans-serif;">
+      Master any language.<br><span class="accent">At your own pace.</span>
+    </div>
+    <div class="info">Geometric, round, warm. Spotify Wrapped vibes.</div>
+  </div>
+
+  <!-- 3. DM Serif Display -->
+  <div class="sample">
+    <div class="label">DM Serif Display</div>
+    <div class="hero" style="font-family: 'DM Serif Display', serif;">
+      Master any language.<br><span class="accent">At your own pace.</span>
+    </div>
+    <div class="info">Academic, authoritative. Feels like a university press.</div>
+  </div>
+
+  <!-- 4. Playfair Display -->
+  <div class="sample">
+    <div class="label"><span class="badge pick">RECOMMENDED</span> Playfair Display</div>
+    <div class="hero" style="font-family: 'Playfair Display', serif;">
+      Master any language.<br><span class="accent">At your own pace.</span>
+    </div>
+    <div class="info">Classic, elegant, European. Perfect for language/literature.</div>
+  </div>
+
+  <!-- 5. Space Grotesk -->
+  <div class="sample">
+    <div class="label">Space Grotesk</div>
+    <div class="hero" style="font-family: 'Space Grotesk', sans-serif;">
+      Master any language.<br><span class="accent">At your own pace.</span>
+    </div>
+    <div class="info">Quirky, moody, distinctive. Edtech startup feel.</div>
+  </div>
+
+  <!-- 6. Sora -->
+  <div class="sample">
+    <div class="label">Sora</div>
+    <div class="hero" style="font-family: Sora, sans-serif;">
+      Master any language.<br><span class="accent">At your own pace.</span>
+    </div>
+    <div class="info">Wider, more elegant than Inter. Modern but approachable.</div>
+  </div>
+
+  <!-- Smaller heading comparison -->
+  <h1 style="margin-top: 80px; margin-bottom: 40px;">Section heading comparison</h1>
+
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+    <div style="font-family: Inter, sans-serif;">
+      <div class="info" style="margin-bottom:8px;">Inter</div>
+      <div class="hero-s">Choose your plan</div>
+    </div>
+    <div style="font-family: Outfit, sans-serif;">
+      <div class="info" style="margin-bottom:8px;">Outfit</div>
+      <div class="hero-s">Choose your plan</div>
+    </div>
+    <div style="font-family: 'DM Serif Display', serif;">
+      <div class="info" style="margin-bottom:8px;">DM Serif</div>
+      <div class="hero-s">Choose your plan</div>
+    </div>
+    <div style="font-family: 'Playfair Display', serif;">
+      <div class="info" style="margin-bottom:8px;">Playfair</div>
+      <div class="hero-s">Choose your plan</div>
+    </div>
+    <div style="font-family: 'Space Grotesk', sans-serif;">
+      <div class="info" style="margin-bottom:8px;">Space Grotesk</div>
+      <div class="hero-s">Choose your plan</div>
+    </div>
+    <div style="font-family: Sora, sans-serif;">
+      <div class="info" style="margin-bottom:8px;">Sora</div>
+      <div class="hero-s">Choose your plan</div>
+    </div>
+  </div>
+</body>
+</html>
