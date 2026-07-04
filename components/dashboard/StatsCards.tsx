@@ -1,3 +1,5 @@
+import { Icon } from "@/components/ui/Icons";
+
 interface StatsCardsProps {
   enrolledCourses: number;
   dueCards: number;
@@ -5,17 +7,12 @@ interface StatsCardsProps {
   avgScore: number;
 }
 
-export function StatsCards({
-  enrolledCourses,
-  dueCards,
-  completedLessons,
-  avgScore,
-}: StatsCardsProps) {
+export function StatsCards({ enrolledCourses, dueCards, completedLessons, avgScore }: StatsCardsProps) {
   const stats = [
-    { label: "Enrolled Courses", value: enrolledCourses, icon: "📚" },
-    { label: "Cards Due Today", value: dueCards, icon: "🃏" },
-    { label: "Lessons Done", value: completedLessons, icon: "✅" },
-    { label: "Avg Quiz Score", value: `${avgScore}%`, icon: "🎯" },
+    { label: "Enrolled Courses", value: enrolledCourses, icon: "book" as const, color: "from-blue-500/10 to-blue-600/5 border-blue-500/20" },
+    { label: "Cards Due Today", value: dueCards, icon: "flashcard" as const, color: "from-amber-500/10 to-amber-600/5 border-amber-500/20" },
+    { label: "Lessons Done", value: completedLessons, icon: "check" as const, color: "from-green-500/10 to-green-600/5 border-green-500/20" },
+    { label: "Avg Quiz Score", value: `${avgScore}%`, icon: "star" as const, color: "from-purple-500/10 to-purple-600/5 border-purple-500/20" },
   ];
 
   return (
@@ -23,13 +20,13 @@ export function StatsCards({
       {stats.map((s) => (
         <div
           key={s.label}
-          className="bg-zinc-900 border border-zinc-800 rounded-lg p-5"
+          className={`bg-gradient-to-br ${s.color} bg-zinc-900/80 border rounded-2xl p-5 backdrop-blur-sm`}
         >
-          <div className="flex items-center justify-between mb-2">
-            <p className="text-zinc-400 text-sm">{s.label}</p>
-            <span className="text-xl">{s.icon}</span>
+          <div className="flex items-center justify-between mb-3">
+            <p className="text-zinc-400 text-xs font-medium uppercase tracking-wider">{s.label}</p>
+            <Icon name={s.icon} className="w-4 h-4 text-zinc-500" />
           </div>
-          <p className="text-3xl font-bold">{s.value}</p>
+          <p className="text-3xl font-extrabold tracking-tight">{s.value}</p>
         </div>
       ))}
     </div>

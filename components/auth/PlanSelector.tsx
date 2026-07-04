@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { PLANS, PlanId } from "@/lib/plans";
-import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icons";
 
 export function PlanSelector() {
   const [billing, setBilling] = useState<"MONTHLY" | "ANNUAL">("MONTHLY");
@@ -23,97 +24,102 @@ export function PlanSelector() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-16">
-      <h1 className="text-4xl font-bold text-center mb-2">Choose your plan</h1>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="max-w-5xl mx-auto px-4 py-12"
+    >
+      <h1 className="text-4xl font-extrabold text-center mb-1">Choose your plan</h1>
       <p className="text-zinc-400 text-center mb-8">
         14-day free trial on all plans. Cancel anytime.
       </p>
 
       {/* Billing toggle */}
       <div className="flex justify-center mb-10">
-        <div className="bg-zinc-800 rounded-full p-1 flex">
-          <button
-            onClick={() => setBilling("MONTHLY")}
-            className={`px-6 py-2 rounded-full text-sm font-medium transition-colors ${
-              billing === "MONTHLY" ? "bg-zinc-600 text-white" : "text-zinc-400"
-            }`}
-          >
-            Monthly
-          </button>
-          <button
-            onClick={() => setBilling("ANNUAL")}
-            className={`px-6 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-1 ${
-              billing === "ANNUAL" ? "bg-zinc-600 text-white" : "text-zinc-400"
-            }`}
-          >
-            Annual
-            <span className="text-green-400 text-xs ml-1">Save 20%</span>
-          </button>
+        <div className="bg-zinc-800/80 rounded-xl p-1 flex gap-1">
+          {(["MONTHLY", "ANNUAL"] as const).map((b) => (
+            <button
+              key={b}
+              onClick={() => setBilling(b)}
+              className={`px-5 py-2 rounded-lg text-sm font-semibold transition-all ${
+                billing === b
+                  ? "bg-zinc-700 text-white shadow-sm"
+                  : "text-zinc-400 hover:text-zinc-200"
+              }`}
+            >
+              {b === "MONTHLY" ? "Monthly" : "Annual"}
+              {b === "ANNUAL" && (
+                <span className="ml-1.5 text-green-400 text-xs">-20%</span>
+              )}
+            </button>
+          ))}
         </div>
       </div>
 
       {/* Plan cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
         {PLANS.map((plan) => {
           const price = billing === "MONTHLY" ? plan.monthlyPrice : plan.annualPrice;
-          const period = billing === "MONTHLY" ? "/mo" : "/yr";
           const isSelected = selected === plan.id;
-          const isAlt = plan.id === "PRO" ? "annual" : "monthly";
 
           return (
-            <div
+            <motion.div
               key={plan.id}
+              whileHover={{ y: -2 }}
               onClick={() => setSelected(plan.id)}
-              className={`relative rounded-lg border-2 p-6 cursor-pointer transition-colors ${
+              className={`relative rounded-2xl border-2 p-6 cursor-pointer transition-all ${
                 isSelected
-                  ? "border-red-600 bg-red-600/10"
-                  : "border-zinc-700 bg-zinc-900 hover:border-zinc-500"
+                  ? "border-red-500 bg-red-600/5 shadow-lg shadow-red-600/10"
+                  : "border-zinc-800 bg-zinc-900/60 hover:border-zinc-600"
               }`}
             >
               {plan.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-red-600 text-white text-xs font-bold px-4 py-1 rounded-full tracking-wide">
                   MOST POPULAR
                 </span>
               )}
 
               <h3 className="text-xl font-bold mb-1">{plan.name}</h3>
-              <p className="text-zinc-400 text-sm mb-4">{plan.levels}</p>
+              <p className="text-zinc-500 text-sm mb-5">{plan.levels}</p>
 
-              <div className="mb-4">
-                <span className="text-4xl font-bold">${price}</span>
-                <span className="text-zinc-400">{period}</span>
+              <div className="mb-5">
+                <span className="text-5xl font-extrabold tracking-tight">
+                  ${price}
+                </span>
+                <span className="text-zinc-500 text-sm ml-0.5">
+                  {billing === "MONTHLY" ? "/mo" : "/yr"}
+                </span>
               </div>
 
-              <ul className="space-y-2 mb-6">
+              <ul className="space-y-2.5 mb-6">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-zinc-300">
-                    <span className="text-red-500 mt-0.5 shrink-0">✓</span>
+                  <li key={f} className="flex items-start gap-2.5 text-sm text-zinc-300">
+                    <Icon name="check" className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />
                     {f}
                   </li>
                 ))}
               </ul>
 
-              <Button
-                variant={isSelected ? "primary" : "ghost"}
-                className="w-full"
+              <button
                 onClick={handleContinue}
                 disabled={loading}
+                className={`w-full h-11 rounded-lg font-semibold text-sm transition-all active:scale-[0.98] ${
+                  isSelected
+                    ? "bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-600/20"
+                    : "bg-zinc-800 hover:bg-zinc-700 text-white"
+                }`}
               >
-                {isSelected
-                  ? loading
-                    ? "Redirecting..."
-                    : "Start Free Trial"
-                  : "Select"}
-              </Button>
-            </div>
+                {isSelected ? (loading ? "Redirecting..." : "Start Free Trial") : "Select"}
+              </button>
+            </motion.div>
           );
         })}
       </div>
 
-      <p className="text-zinc-500 text-sm text-center mt-6">
-        You won&apos;t be charged until your trial ends. We&apos;ll remind you 3
-        days before.
+      <p className="text-zinc-600 text-xs text-center">
+        You won&apos;t be charged until your trial ends. We&apos;ll remind you 3 days before.
       </p>
-    </div>
+    </motion.div>
   );
 }

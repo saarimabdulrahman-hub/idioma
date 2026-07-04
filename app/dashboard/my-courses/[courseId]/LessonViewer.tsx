@@ -2,72 +2,48 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Icon } from "@/components/ui/Icons";
 
+interface Vocab { id: string; word: string; translation: string }
+interface Exercise { id: string; prompt: string; answerKey: string }
 interface Lesson {
-  id: string;
-  title: string;
-  contentType: string;
-  content: string | null;
-  videoUrl: string | null;
-  vocab: { id: string; word: string; translation: string }[];
-  exercises: { id: string; prompt: string; answerKey: string }[];
+  id: string; title: string; contentType: string;
+  content: string | null; videoUrl: string | null;
+  vocab: Vocab[]; exercises: Exercise[];
 }
+interface Section { id: string; title: string; lessons: Lesson[] }
+interface Course { id: string; title: string; sections: Section[] }
 
-interface Section {
-  id: string;
-  title: string;
-  lessons: Lesson[];
-}
-
-interface Course {
-  id: string;
-  title: string;
-  sections: Section[];
-}
-
-export function LessonViewer({
-  course,
-  firstLessonId,
-}: {
-  course: Course;
-  firstLessonId: string | undefined;
-}) {
-  const [activeLessonId, setActiveLessonId] = useState<string | null>(
-    firstLessonId || null
-  );
-
-  const activeLesson = course.sections
-    .flatMap((s) => s.lessons)
-    .find((l) => l.id === activeLessonId);
+export function LessonViewer({ course, firstLessonId }: { course: Course; firstLessonId: string | undefined }) {
+  const [activeLessonId, setActiveLessonId] = useState<string | null>(firstLessonId || null);
+  const activeLesson = course.sections.flatMap((s) => s.lessons).find((l) => l.id === activeLessonId);
 
   return (
     <div className="flex gap-6">
-      {/* Sidebar: lesson list */}
+      {/* Sidebar */}
       <aside className="w-72 shrink-0">
-        <Link
-          href="/dashboard/my-courses"
-          className="text-sm text-zinc-400 hover:text-white mb-3 inline-block"
-        >
-          ← Back to My Courses
+        <Link href="/dashboard/my-courses" className="text-sm text-zinc-500 hover:text-zinc-300 mb-4 inline-flex items-center gap-1 transition-colors">
+          <Icon name="chevron-right" className="w-3 h-3 rotate-180" /> Back to My Courses
         </Link>
-        <h2 className="font-bold text-lg mb-3">{course.title}</h2>
-        <div className="space-y-1">
+        <h2 className="font-bold text-lg mb-4">{course.title}</h2>
+        <div className="space-y-0.5">
           {course.sections.map((section, si) => (
             <div key={section.id}>
-              <p className="text-xs text-zinc-500 font-medium uppercase tracking-wide px-2 py-1 mt-2">
+              <p className="text-[11px] text-zinc-600 font-semibold uppercase tracking-widest px-3 py-2 mt-2">
                 {section.title}
               </p>
               {section.lessons.map((lesson, li) => (
                 <button
                   key={lesson.id}
                   onClick={() => setActiveLessonId(lesson.id)}
-                  className={`w-full text-left px-3 py-2 rounded text-sm transition-colors ${
+                  className={`w-full text-left px-3 py-2.5 rounded-xl text-sm transition-all ${
                     activeLessonId === lesson.id
-                      ? "bg-red-600/20 text-red-400 font-medium"
-                      : "text-zinc-400 hover:text-white hover:bg-zinc-800"
+                      ? "bg-red-600/10 text-red-400 font-medium border border-red-600/20"
+                      : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50 border border-transparent"
                   }`}
                 >
-                  {li + 1}. {lesson.title}
+                  <span className="text-zinc-600 mr-2">{li + 1}.</span>
+                  {lesson.title}
                 </button>
               ))}
             </div>
@@ -75,40 +51,42 @@ export function LessonViewer({
         </div>
       </aside>
 
-      {/* Main: lesson content */}
+      {/* Main */}
       <div className="flex-1">
         {activeLesson ? (
-          <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-8">
-            <h1 className="text-2xl font-bold mb-6">{activeLesson.title}</h1>
+          <div className="bg-zinc-900/60 border border-zinc-800/50 rounded-2xl p-8 lg:p-10">
+            <h1 className="text-2xl font-extrabold mb-8">{activeLesson.title}</h1>
 
             {activeLesson.videoUrl && (
-              <div className="mb-6 aspect-video rounded-lg overflow-hidden bg-black">
-                <iframe
-                  src={activeLesson.videoUrl}
-                  className="w-full h-full"
-                  allowFullScreen
-                />
+              <div className="mb-8 aspect-video rounded-xl overflow-hidden bg-black ring-1 ring-zinc-800">
+                <iframe src={activeLesson.videoUrl} className="w-full h-full" allowFullScreen />
               </div>
             )}
 
             {activeLesson.content && (
-              <div className="prose prose-invert max-w-none mb-8 whitespace-pre-wrap">
-                {activeLesson.content}
+              <div className="prose prose-invert max-w-none mb-10">
+                {activeLesson.content.split("\n").map((line, i) => {
+                  if (line.startsWith("- ")) {
+                    return <li key={i} className="text-zinc-300 ml-4">{line.slice(2)}</li>;
+                  }
+                  if (line.trim() === "") return <br key={i} />;
+                  return <p key={i} className="text-zinc-300 leading-relaxed whitespace-pre-wrap">{line}</p>;
+                })}
               </div>
             )}
 
-            {/* Vocabulary */}
+            {/* Vocab */}
             {activeLesson.vocab.length > 0 && (
               <div className="mb-8">
-                <h3 className="font-semibold mb-3">Vocabulary</h3>
-                <div className="grid grid-cols-2 gap-2">
+                <h3 className="font-bold mb-4 flex items-center gap-2">
+                  <Icon name="book" className="w-4 h-4 text-zinc-400" />
+                  Vocabulary
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {activeLesson.vocab.map((v) => (
-                    <div
-                      key={v.id}
-                      className="bg-zinc-800 rounded px-3 py-2 flex justify-between text-sm"
-                    >
-                      <span className="font-medium">{v.word}</span>
-                      <span className="text-zinc-400">{v.translation}</span>
+                    <div key={v.id} className="bg-zinc-800/50 border border-zinc-700/50 rounded-xl px-4 py-3 flex justify-between items-center text-sm">
+                      <span className="font-semibold">{v.word}</span>
+                      <span className="text-zinc-500">{v.translation}</span>
                     </div>
                   ))}
                 </div>
@@ -118,14 +96,18 @@ export function LessonViewer({
             {/* Exercises */}
             {activeLesson.exercises.length > 0 && (
               <div>
-                <h3 className="font-semibold mb-3">Exercises</h3>
+                <h3 className="font-bold mb-4 flex items-center gap-2">
+                  <Icon name="star" className="w-4 h-4 text-zinc-400" />
+                  Exercises
+                </h3>
                 {activeLesson.exercises.map((ex, i) => (
-                  <details key={ex.id} className="bg-zinc-800 rounded-lg mb-2">
-                    <summary className="px-4 py-3 cursor-pointer text-sm">
+                  <details key={ex.id} className="group bg-zinc-800/50 border border-zinc-700/50 rounded-xl mb-2 overflow-hidden">
+                    <summary className="px-5 py-3.5 cursor-pointer text-sm font-medium">
                       {i + 1}. {ex.prompt}
                     </summary>
-                    <div className="px-4 pb-3 text-sm text-green-400">
-                      Answer: {ex.answerKey}
+                    <div className="px-5 pb-3.5 text-sm text-green-400 border-t border-zinc-700/50 pt-3 mt-1">
+                      <span className="text-zinc-500 text-xs uppercase tracking-wider">Answer: </span>
+                      {ex.answerKey}
                     </div>
                   </details>
                 ))}
@@ -133,8 +115,11 @@ export function LessonViewer({
             )}
           </div>
         ) : (
-          <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-12 text-center">
-            <p className="text-zinc-400">Select a lesson to begin.</p>
+          <div className="bg-zinc-900/60 border border-zinc-800/50 rounded-2xl p-16 text-center">
+            <div className="w-16 h-16 bg-zinc-800 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <Icon name="book" className="w-7 h-7 text-zinc-500" />
+            </div>
+            <p className="text-zinc-400">Select a lesson from the sidebar to begin.</p>
           </div>
         )}
       </div>
