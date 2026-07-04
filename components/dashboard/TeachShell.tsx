@@ -8,7 +8,7 @@ export function TeachShell({ children }: { children: React.ReactNode }) {
     <SessionProvider>
       <div className="flex min-h-screen">
         <TeachSidebar />
-        <main className="flex-1 bg-navy-950 p-8 overflow-auto">{children}</main>
+        <main className="flex-1 bg-[#f5f5f7] p-8 overflow-auto">{children}</main>
       </div>
     </SessionProvider>
   );

@@ -30,9 +30,9 @@ export function Hero() {
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.2, duration: 0.5 }}
-        className="inline-flex items-center gap-2 bg-red-600/10 border border-red-600/20 rounded-full px-4 py-1.5 text-xs font-medium text-red-400 mb-8"
+        className="inline-flex items-center gap-2 bg-red-600/10 border border-teal-600/20 rounded-full px-4 py-1.5 text-xs font-medium text-teal-400 mb-8"
       >
-        <span className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" />
+        <span className="w-1.5 h-1.5 bg-teal-500 rounded-full animate-pulse" />
         {t("hero.badge")}
       </motion.div>
 
@@ -42,7 +42,7 @@ export function Hero() {
       >
         {t("hero.line1")}
         <br />
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-rose-500">
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-teal-500 to-emerald-500">
           {t("hero.line2")}
         </span>
       </h1>
@@ -59,12 +59,12 @@ export function Hero() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleGetStarted()}
-            className="w-full h-14 px-5 bg-navy-900/70 border border-navy-700/50 rounded-2xl text-white placeholder-slate-500 focus:outline-none focus:border-red-500/30 focus:ring-4 focus:ring-red-500/10 transition-all text-base"
+            className="w-full h-14 px-5 bg-navy-900/70 border border-navy-700/50 rounded-2xl text-white placeholder-slate-500 focus:outline-none focus:border-teal-500/30 focus:ring-4 focus:ring-teal-500/10 transition-all text-base"
           />
         </div>
         <button
           onClick={handleGetStarted}
-          className="h-14 px-8 bg-red-600 hover:bg-red-500 text-white font-semibold rounded-2xl transition-all text-base whitespace-nowrap hover:shadow-xl hover:shadow-red-600/25 active:scale-[0.98]"
+          className="h-14 px-8 bg-teal-600 hover:bg-teal-500 text-white font-semibold rounded-2xl transition-all text-base whitespace-nowrap hover:shadow-xl hover:shadow-teal-600/25 active:scale-[0.98]"
         >
           {t("hero.cta")}
         </button>

@@ -37,7 +37,7 @@ export function LoginCard() {
   };
 
   const inputClass =
-    "w-full h-12 px-4 bg-navy-800/60 border border-navy-700/60 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-red-500/40 focus:ring-2 focus:ring-red-500/10 transition-all text-sm";
+    "w-full h-12 px-4 bg-navy-800/60 border border-navy-700/60 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-teal-500/40 focus:ring-2 focus:ring-teal-500/10 transition-all text-sm";
 
   return (
     <motion.div
@@ -56,7 +56,7 @@ export function LoginCard() {
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
-            className="bg-red-600/10 border border-red-600/20 text-red-400 rounded-xl px-4 py-3 mb-5 text-sm"
+            className="bg-red-600/10 border border-teal-600/20 text-teal-400 rounded-xl px-4 py-3 mb-5 text-sm"
           >
             {error}
           </motion.div>
@@ -95,7 +95,7 @@ export function LoginCard() {
               <input type="checkbox" className="rounded border-slate-600 bg-navy-800 accent-red-600" />
               {t("login.remember")}
             </label>
-            <a href="#" className="text-slate-500 hover:text-red-400 transition-colors font-medium">
+            <a href="#" className="text-slate-500 hover:text-teal-400 transition-colors font-medium">
               {t("login.forgot")}
             </a>
           </div>
@@ -103,7 +103,7 @@ export function LoginCard() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-12 bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white font-semibold rounded-xl transition-all hover:shadow-lg hover:shadow-red-600/20 active:scale-[0.99] mt-2"
+            className="w-full h-12 bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white font-semibold rounded-xl transition-all hover:shadow-lg hover:shadow-teal-600/20 active:scale-[0.99] mt-2"
           >
             {loading ? t("login.signingIn") : t("login.signIn")}
           </button>

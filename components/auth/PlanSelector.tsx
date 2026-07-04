@@ -70,7 +70,7 @@ export function PlanSelector() {
               onClick={() => setSelected(plan.id)}
               className={`relative rounded-2xl border-2 p-6 cursor-pointer transition-all ${
                 isSelected
-                  ? "border-red-500 bg-red-600/5 shadow-lg shadow-red-600/10"
+                  ? "border-red-500 bg-red-600/5 shadow-lg shadow-teal-600/10"
                   : "border-navy-800 bg-navy-900/60 hover:border-slate-600"
               }`}
             >
@@ -95,7 +95,7 @@ export function PlanSelector() {
               <ul className="space-y-2.5 mb-6">
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-start gap-2.5 text-sm text-slate-300">
-                    <Icon name="check" className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />
+                    <Icon name="check" className="w-4 h-4 text-teal-500 mt-0.5 shrink-0" />
                     {f}
                   </li>
                 ))}
@@ -106,7 +106,7 @@ export function PlanSelector() {
                 disabled={loading}
                 className={`w-full h-11 rounded-lg font-semibold text-sm transition-all active:scale-[0.98] ${
                   isSelected
-                    ? "bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-600/20"
+                    ? "bg-teal-600 hover:bg-teal-500 text-white shadow-lg shadow-teal-600/20"
                     : "bg-navy-800 hover:bg-navy-700 text-white"
                 }`}
               >

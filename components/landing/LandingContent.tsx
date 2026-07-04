@@ -50,7 +50,7 @@ export function LandingContent() {
   };
 
   const inputClass =
-    "w-full h-12 px-4 bg-navy-800/60 border border-navy-700/60 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-red-500/40 focus:ring-2 focus:ring-red-500/10 transition-all text-sm";
+    "w-full h-12 px-4 bg-navy-800/60 border border-navy-700/60 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-teal-500/40 focus:ring-2 focus:ring-teal-500/10 transition-all text-sm";
 
   return (
     <motion.div
@@ -68,7 +68,7 @@ export function LandingContent() {
         >
           {t("hero.line1")}
           <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-500 to-rose-500">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-teal-500 to-emerald-500">
             {t("hero.line2")}
           </span>
         </h1>
@@ -104,7 +104,7 @@ export function LandingContent() {
             />
             <button
               onClick={handleGetStarted}
-              className="w-full h-12 bg-red-600 hover:bg-red-500 text-white font-semibold rounded-xl transition-all hover:shadow-lg hover:shadow-red-600/20 active:scale-[0.99]"
+              className="w-full h-12 bg-teal-600 hover:bg-teal-500 text-white font-semibold rounded-xl transition-all hover:shadow-lg hover:shadow-teal-600/20 active:scale-[0.99]"
             >
               {t("hero.cta")}
             </button>
@@ -133,7 +133,7 @@ export function LandingContent() {
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
-              className="bg-red-600/10 border border-red-600/20 text-red-400 rounded-xl px-4 py-3 mb-4 text-xs"
+              className="bg-red-600/10 border border-teal-600/20 text-teal-400 rounded-xl px-4 py-3 mb-4 text-xs"
             >
               {error}
             </motion.div>
@@ -171,14 +171,14 @@ export function LandingContent() {
                 <input type="checkbox" className="rounded border-slate-500 bg-navy-800 accent-red-600" />
                 {t("login.remember")}
               </label>
-              <a href="#" className="text-slate-500 hover:text-red-400 transition-colors">
+              <a href="#" className="text-slate-500 hover:text-teal-400 transition-colors">
                 {t("login.forgot")}
               </a>
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-12 bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white font-semibold rounded-xl transition-all hover:shadow-lg hover:shadow-red-600/20 active:scale-[0.99] mt-1"
+              className="w-full h-12 bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white font-semibold rounded-xl transition-all hover:shadow-lg hover:shadow-teal-600/20 active:scale-[0.99] mt-1"
             >
               {loading ? t("login.signingIn") : t("login.signIn")}
             </button>

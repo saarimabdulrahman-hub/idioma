@@ -43,7 +43,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className="h-full">
       <body
-        className={`${inter.variable} ${sora.variable} ${cinzel.variable} ${inter.className} min-h-full bg-navy-950 text-slate-100 antialiased`}
+        className={`${inter.variable} ${sora.variable} ${cinzel.variable} ${inter.className} min-h-full bg-[#f5f5f7] text-zinc-900 antialiased`}
       >
         <NextIntlClientProvider messages={messages} locale={locale}>
           {children}
