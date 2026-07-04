@@ -14,7 +14,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
 
-        // Hardcoded fallback user
+        // Hardcoded user for development
         if (
           credentials.email === "demo@idioma.dev" &&
           credentials.password === "password123"
