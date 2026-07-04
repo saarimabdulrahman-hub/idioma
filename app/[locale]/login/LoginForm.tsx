@@ -1,0 +1,159 @@
+"use client";
+
+import { useState } from "react";
+import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { useTranslations, useLocale } from "next-intl";
+import { motion } from "framer-motion";
+
+export function LoginForm() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
+  const t = useTranslations();
+  const locale = useLocale();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+
+    const result = await signIn("credentials", {
+      email,
+      password,
+      redirect: false,
+    });
+
+    setLoading(false);
+
+    if (result?.error) {
+      setError(t("login.error"));
+    } else {
+      router.push(`/${locale}/dashboard`);
+    }
+  };
+
+  const inputClass =
+    "w-full h-12 px-4 bg-zinc-800/50 border border-zinc-700/60 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/40 focus:ring-2 focus:ring-red-500/10 transition-all text-sm";
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+    >
+      {/* Mobile-only branding */}
+      <div className="lg:hidden mb-8">
+        <h2 className="text-2xl font-bold">Welcome back</h2>
+        <p className="text-zinc-400 text-sm mt-1">Pick up where you left off.</p>
+      </div>
+
+      <div className="mb-8">
+        <h1 className="text-2xl font-bold tracking-tight">Sign in to Idioma</h1>
+        <p className="text-zinc-400 text-sm mt-1">
+          Don&apos;t have an account?{" "}
+          <a
+            href={`/${locale}/signup`}
+            className="text-red-400 hover:text-red-300 font-medium transition-colors"
+          >
+            Create one →
+          </a>
+        </p>
+      </div>
+
+      {error && (
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-red-600/10 border border-red-600/20 text-red-400 rounded-xl px-4 py-3 mb-6 text-sm"
+        >
+          {error}
+        </motion.div>
+      )}
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label className="block text-xs font-semibold text-zinc-400 mb-1.5 uppercase tracking-wider">
+            {t("login.email")}
+          </label>
+          <input
+            type="email"
+            placeholder={t("login.emailPlaceholder")}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            autoComplete="email"
+            className={inputClass}
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-zinc-400 mb-1.5 uppercase tracking-wider">
+            {t("login.password")}
+          </label>
+          <input
+            type="password"
+            placeholder={t("login.passwordPlaceholder")}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            autoComplete="current-password"
+            className={inputClass}
+          />
+        </div>
+
+        <div className="flex items-center justify-between text-xs pt-1">
+          <label className="flex items-center gap-2 text-zinc-400 cursor-pointer">
+            <input
+              type="checkbox"
+              className="rounded border-zinc-600 bg-zinc-800 accent-red-600"
+            />
+            {t("login.remember")}
+          </label>
+          <a
+            href="#"
+            className="text-zinc-400 hover:text-red-400 transition-colors font-medium"
+          >
+            {t("login.forgot")}
+          </a>
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full h-12 bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white font-semibold rounded-xl transition-all hover:shadow-lg hover:shadow-red-600/20 active:scale-[0.99] mt-2"
+        >
+          {loading ? t("login.signingIn") : t("login.signIn")}
+        </button>
+      </form>
+
+      {/* Divider */}
+      <div className="flex items-center gap-4 my-8">
+        <div className="flex-1 h-px bg-zinc-800" />
+        <span className="text-xs text-zinc-600 uppercase tracking-wider">or continue with</span>
+        <div className="flex-1 h-px bg-zinc-800" />
+      </div>
+
+      {/* Social buttons (non-functional, but adds premium feel) */}
+      <div className="grid grid-cols-3 gap-3">
+        {[
+          { label: "Google", icon: "G" },
+          { label: "Apple", icon: "" },
+          { label: "GitHub", icon: "⌥" },
+        ].map(({ label, icon }) => (
+          <button
+            key={label}
+            type="button"
+            disabled
+            className="h-11 flex items-center justify-center gap-2 bg-zinc-800/50 border border-zinc-700/40 rounded-xl text-sm text-zinc-400 opacity-60 cursor-not-allowed transition-all"
+          >
+            <span className="text-base font-medium">{icon}</span>
+            <span className="hidden sm:inline">{label}</span>
+          </button>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
