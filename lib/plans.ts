@@ -1,0 +1,56 @@
+export const PLANS = [
+  {
+    id: "STARTER",
+    name: "Starter",
+    levels: "A1 → A2",
+    lessons: "40+",
+    words: "500+",
+    features: [
+      "Core grammar",
+      "Basic vocabulary",
+      "SRS flashcards",
+      "Progress tracking",
+    ],
+    monthlyPrice: 9,
+    annualPrice: 86,
+    popular: false,
+  },
+  {
+    id: "PLUS",
+    name: "Plus",
+    levels: "A1 → B1",
+    lessons: "80+",
+    words: "1,500+",
+    features: [
+      "Full grammar reference",
+      "Advanced vocabulary",
+      "SRS flashcards",
+      "Progress tracking",
+      "Quiz engine",
+      "Downloadable exercises",
+    ],
+    monthlyPrice: 15,
+    annualPrice: 144,
+    popular: true,
+  },
+  {
+    id: "PRO",
+    name: "Pro",
+    levels: "A1 → C1",
+    lessons: "120+",
+    words: "3,000+",
+    features: [
+      "Everything in Plus",
+      "Advanced grammar",
+      "Exam prep modules",
+      "Writing practice",
+      "Priority support",
+      "Certificate of completion",
+    ],
+    monthlyPrice: 22,
+    annualPrice: 211,
+    popular: false,
+  },
+] as const;
+
+export type PlanId = (typeof PLANS)[number]["id"];

@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String?
+  email        String   @unique
+  passwordHash String
+  role         String   @default("STUDENT")
+  image        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  accounts     Account[]
+  sessions     Session[]
+  courses      Course[]
+  enrollments  Enrollment[]
+  srsCards     SRSCard[]
+  subscription Subscription?
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model Subscription {
+  id                   String   @id @default(cuid())
+  userId               String   @unique
+  tier                 String   @default("STARTER")
+  billingCycle         String   @default("MONTHLY")
+  stripeCustomerId     String?
+  stripeSubscriptionId String?
+  status               String   @default("TRIALING")
+  trialEndsAt          DateTime?
+  currentPeriodEndsAt  DateTime?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
+}
+
+model Course {
+  id           String   @id @default(cuid())
+  instructorId String
+  title        String
+  language     String
+  level        String
+  description  String
+  price        Int
+  thumbnail    String?
+  status       String   @default("DRAFT")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  instructor  User         @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+  sections    Section[]
+  enrollments Enrollment[]
+  reviews     Review[]
+
+  @@map("courses")
+}
+
+model Section {
+  id      String @id @default(cuid())
+  courseId String
+  title   String
+  order   Int
+
+  course  Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons Lesson[]
+
+  @@map("sections")
+}
+
+model Lesson {
+  id          String  @id @default(cuid())
+  sectionId   String
+  title       String
+  contentType String  @default("TEXT")
+  content     String?
+  videoUrl    String?
+  order       Int
+
+  section   Section         @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  vocab     LessonVocab[]
+  exercises LessonExercise[]
+
+  @@map("lessons")
+}
+
+model LessonVocab {
+  id          String @id @default(cuid())
+  lessonId    String
+  word        String
+  translation String
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("lesson_vocab")
+}
+
+model LessonExercise {
+  id        String @id @default(cuid())
+  lessonId  String
+  prompt    String
+  answerKey String
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("lesson_exercises")
+}
+
+model Enrollment {
+  id          String   @id @default(cuid())
+  userId      String
+  courseId    String
+  purchasedAt DateTime @default(now())
+  price       Int
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@map("enrollments")
+}
+
+model SRSCard {
+  id           String   @id @default(cuid())
+  userId       String
+  enrollmentId String?
+  front        String
+  back         String
+  intervalDays Float    @default(0)
+  ease         Float    @default(2.5)
+  reps         Int      @default(0)
+  dueDate      DateTime @default(now())
+  lastReview   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("srs_cards")
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  courseId  String
+  userId    String
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@map("reviews")
+}
