@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { LibraryBackground } from "@/components/landing/LibraryBackground";
 import { Logo } from "@/components/landing/Logo";
@@ -14,7 +16,6 @@ export default function LoginPage() {
         </Link>
       </header>
 
-      {/* Split layout */}
       <div className="relative z-10 flex w-full">
         {/* Left — branding */}
         <div className="hidden lg:flex w-[42%] flex-col justify-center px-16">
