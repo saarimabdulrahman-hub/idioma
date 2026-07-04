@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { motion } from "framer-motion";
+import { Logo } from "@/components/landing/Logo";
 
 export function SignupForm() {
   const searchParams = useSearchParams();
@@ -49,23 +50,25 @@ export function SignupForm() {
   };
 
   const inputClass =
-    "w-full h-12 px-4 bg-zinc-800/80 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/50 focus:ring-2 focus:ring-red-500/20 transition-all";
+    "w-full h-12 px-4 bg-zinc-800/60 border border-zinc-700/60 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/40 focus:ring-2 focus:ring-red-500/10 transition-all text-sm";
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="bg-zinc-900/60 backdrop-blur-xl border border-zinc-800/50 rounded-2xl p-8 shadow-2xl shadow-black/40"
+      className="bg-zinc-900/50 backdrop-blur-2xl border border-zinc-800/40 rounded-3xl p-8 shadow-2xl shadow-black/30"
     >
-      <h1 className="text-3xl font-bold mb-1">Create your account</h1>
-      <p className="text-zinc-400 mb-6">Start your 14-day free trial. No credit card required.</p>
+      <div className="text-center mb-8">
+        <Logo className="text-2xl scale-110" />
+        <p className="text-zinc-500 text-sm mt-2">Start your 14-day free trial</p>
+      </div>
 
       {error && (
         <motion.div
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="bg-red-600/10 border border-red-600/30 text-red-400 rounded-lg px-4 py-3 mb-4 text-sm"
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          className="bg-red-600/10 border border-red-600/20 text-red-400 rounded-xl px-4 py-3 mb-5 text-sm"
         >
           {error}
         </motion.div>
@@ -73,7 +76,9 @@ export function SignupForm() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm text-zinc-400 mb-1.5">Full Name</label>
+          <label className="block text-xs font-medium text-zinc-400 mb-1.5 uppercase tracking-wider">
+            Full Name
+          </label>
           <input
             type="text"
             placeholder="Enter your name"
@@ -84,10 +89,12 @@ export function SignupForm() {
           />
         </div>
         <div>
-          <label className="block text-sm text-zinc-400 mb-1.5">Email</label>
+          <label className="block text-xs font-medium text-zinc-400 mb-1.5 uppercase tracking-wider">
+            Email
+          </label>
           <input
             type="email"
-            placeholder="Enter your email"
+            placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -95,7 +102,9 @@ export function SignupForm() {
           />
         </div>
         <div>
-          <label className="block text-sm text-zinc-400 mb-1.5">Password</label>
+          <label className="block text-xs font-medium text-zinc-400 mb-1.5 uppercase tracking-wider">
+            Password
+          </label>
           <input
             type="password"
             placeholder="Min. 8 characters"
@@ -109,18 +118,20 @@ export function SignupForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full h-12 bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white font-semibold rounded-lg transition-all hover:shadow-lg hover:shadow-red-600/20 active:scale-[0.99] mt-2"
+          className="w-full h-12 bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white font-semibold rounded-xl transition-all hover:shadow-lg hover:shadow-red-600/20 active:scale-[0.99] mt-2"
         >
           {loading ? "Creating account..." : "Create Account & Continue →"}
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-zinc-500">
-        Already have an account?{" "}
-        <a href="/" className="text-white hover:text-red-400 font-medium transition-colors">
-          Sign in
-        </a>
-      </p>
+      <div className="mt-8 pt-6 border-t border-zinc-800/50 text-center">
+        <p className="text-sm text-zinc-500">
+          Already have an account?{" "}
+          <a href="/" className="text-red-400 hover:text-red-300 font-semibold transition-colors">
+            Sign in
+          </a>
+        </p>
+      </div>
     </motion.div>
   );
 }

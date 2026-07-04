@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LibraryBackground } from "@/components/landing/LibraryBackground";
 import { Hero } from "@/components/landing/Hero";
 import { LoginCard } from "@/components/landing/LoginCard";
+import { Logo } from "@/components/landing/Logo";
 
 export default function Home() {
   return (
@@ -9,18 +10,18 @@ export default function Home() {
       <LibraryBackground />
 
       {/* Header */}
-      <header className="relative z-10 flex items-center justify-between px-6 lg:px-10 py-5">
-        <Link href="/" className="text-red-600 text-3xl font-extrabold tracking-tight">
-          Idioma
+      <header className="relative z-10 flex items-center justify-between px-6 lg:px-12 py-5">
+        <Link href="/">
+          <Logo />
         </Link>
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-6">
           <Link
             href="/teach"
-            className="text-sm text-zinc-400 hover:text-white transition-colors"
+            className="text-sm text-zinc-400 hover:text-white transition-colors font-medium"
           >
             Teach on Idioma
           </Link>
-          <select className="bg-transparent border border-zinc-700 rounded-lg px-3 py-1.5 text-sm text-zinc-400 focus:outline-none cursor-pointer">
+          <select className="bg-zinc-900/60 border border-zinc-700/50 rounded-lg px-3 py-1.5 text-sm text-zinc-400 hover:text-white focus:outline-none cursor-pointer transition-colors">
             <option>English</option>
             <option>Deutsch</option>
             <option>Español</option>
@@ -33,10 +34,10 @@ export default function Home() {
       <Hero />
 
       {/* Divider */}
-      <div className="relative z-10 flex items-center gap-4 max-w-md mx-auto px-4 pb-8">
-        <div className="flex-1 h-px bg-gradient-to-r from-transparent via-zinc-700 to-transparent" />
-        <span className="text-zinc-500 text-sm font-medium">or</span>
-        <div className="flex-1 h-px bg-gradient-to-r from-transparent via-zinc-700 to-transparent" />
+      <div className="relative z-10 flex items-center gap-5 max-w-md mx-auto px-4 pb-10">
+        <div className="flex-1 h-px bg-gradient-to-r from-transparent via-zinc-700/50 to-transparent" />
+        <span className="text-zinc-600 text-xs font-semibold uppercase tracking-widest">or</span>
+        <div className="flex-1 h-px bg-gradient-to-r from-transparent via-zinc-700/50 to-transparent" />
       </div>
 
       {/* Login */}
