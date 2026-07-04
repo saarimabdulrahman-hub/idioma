@@ -1,6 +1,6 @@
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
-import { TeachSidebar } from "@/components/dashboard/TeachSidebar";
+import { TeachShell } from "@/components/dashboard/TeachShell";
 
 export default async function TeachLayout({
   children,
@@ -10,10 +10,5 @@ export default async function TeachLayout({
   const session = await auth();
   if (!session?.user) redirect("/");
 
-  return (
-    <div className="flex min-h-screen">
-      <TeachSidebar />
-      <main className="flex-1 bg-zinc-950 p-6 overflow-auto">{children}</main>
-    </div>
-  );
+  return <TeachShell>{children}</TeachShell>;
 }
