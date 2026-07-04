@@ -1,0 +1,44 @@
+{
+  "hero": {
+    "badge": "14 días de prueba gratis — sin tarjeta de crédito",
+    "line1": "Domina cualquier idioma.",
+    "line2": "A tu propio ritmo.",
+    "subtitle": "Aprende con instructores de clase mundial. Cursos estructurados, tarjetas inteligentes y seguimiento real del progreso — todo en un solo lugar.",
+    "placeholder": "Dirección de correo",
+    "cta": "Comenzar →",
+    "trust1": "Sin tarjeta",
+    "trust2": "Cancela cuando quieras",
+    "trust3": "Más de 1.000 cursos"
+  },
+  "header": {
+    "teach": "Enseña en Idioma"
+  },
+  "login": {
+    "welcome": "Bienvenido de nuevo",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "tu@ejemplo.com",
+    "password": "Contraseña",
+    "passwordPlaceholder": "Ingresa tu contraseña",
+    "remember": "Recordarme",
+    "forgot": "¿Olvidaste tu contraseña?",
+    "signIn": "Iniciar sesión",
+    "signingIn": "Iniciando sesión...",
+    "newTo": "¿Nuevo en Idioma?",
+    "createAccount": "Crear una cuenta →",
+    "error": "Correo o contraseña inválidos."
+  },
+  "signup": {
+    "title": "Crea tu cuenta",
+    "subtitle": "Comienza tu prueba gratis de 14 días",
+    "name": "Nombre completo",
+    "namePlaceholder": "Ingresa tu nombre",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "tu@ejemplo.com",
+    "password": "Contraseña",
+    "passwordPlaceholder": "Mín. 8 caracteres",
+    "cta": "Crear cuenta y continuar →",
+    "hasAccount": "¿Ya tienes una cuenta?",
+    "signIn": "Iniciar sesión"
+  },
+  "divider": "o"
+}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import { useTranslations, useLocale } from "next-intl";
 import { motion } from "framer-motion";
 import { Logo } from "@/components/landing/Logo";
 
@@ -12,6 +13,8 @@ export function LoginCard() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const t = useTranslations();
+  const locale = useLocale();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,9 +30,9 @@ export function LoginCard() {
     setLoading(false);
 
     if (result?.error) {
-      setError("Invalid email or password.");
+      setError(t("login.error"));
     } else {
-      router.push("/dashboard");
+      router.push(`/${locale}/dashboard`);
     }
   };
 
@@ -44,10 +47,9 @@ export function LoginCard() {
       className="max-w-md mx-auto px-4 pb-32"
     >
       <div className="bg-zinc-900/50 backdrop-blur-2xl border border-zinc-800/40 rounded-3xl p-8 shadow-2xl shadow-black/30">
-        {/* Logo + title */}
         <div className="text-center mb-8">
           <Logo className="text-2xl" />
-          <p className="text-zinc-500 text-sm mt-2">Welcome back</p>
+          <p className="text-zinc-500 text-sm mt-2">{t("login.welcome")}</p>
         </div>
 
         {error && (
@@ -63,11 +65,11 @@ export function LoginCard() {
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
             <label className="block text-xs font-medium text-zinc-400 mb-1.5 uppercase tracking-wider">
-              Email
+              {t("login.email")}
             </label>
             <input
               type="email"
-              placeholder="you@example.com"
+              placeholder={t("login.emailPlaceholder")}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -76,11 +78,11 @@ export function LoginCard() {
           </div>
           <div>
             <label className="block text-xs font-medium text-zinc-400 mb-1.5 uppercase tracking-wider">
-              Password
+              {t("login.password")}
             </label>
             <input
               type="password"
-              placeholder="Enter your password"
+              placeholder={t("login.passwordPlaceholder")}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -91,10 +93,10 @@ export function LoginCard() {
           <div className="flex items-center justify-between text-xs pt-1">
             <label className="flex items-center gap-2 text-zinc-400 cursor-pointer">
               <input type="checkbox" className="rounded border-zinc-600 bg-zinc-800 accent-red-600" />
-              Remember me
+              {t("login.remember")}
             </label>
             <a href="#" className="text-zinc-500 hover:text-red-400 transition-colors font-medium">
-              Forgot password?
+              {t("login.forgot")}
             </a>
           </div>
 
@@ -103,18 +105,18 @@ export function LoginCard() {
             disabled={loading}
             className="w-full h-12 bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white font-semibold rounded-xl transition-all hover:shadow-lg hover:shadow-red-600/20 active:scale-[0.99] mt-2"
           >
-            {loading ? "Signing in..." : "Sign In"}
+            {loading ? t("login.signingIn") : t("login.signIn")}
           </button>
         </form>
 
         <div className="mt-8 pt-6 border-t border-zinc-800/50 text-center">
           <p className="text-sm text-zinc-500">
-            New to Idioma?{" "}
+            {t("login.newTo")}{" "}
             <a
-              href="/signup"
+              href={`/${locale}/signup`}
               className="text-red-400 hover:text-red-300 font-semibold transition-colors ml-0.5"
             >
-              Create an account →
+              {t("login.createAccount")}
             </a>
           </p>
         </div>

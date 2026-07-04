@@ -1,0 +1,44 @@
+{
+  "hero": {
+    "badge": "14-day free trial — no credit card required",
+    "line1": "Master any language.",
+    "line2": "At your own pace.",
+    "subtitle": "Learn from world-class instructors. Structured courses, smart flashcards, and real progress tracking — all in one place.",
+    "placeholder": "Email address",
+    "cta": "Get Started →",
+    "trust1": "No credit card",
+    "trust2": "Cancel anytime",
+    "trust3": "1,000+ courses"
+  },
+  "header": {
+    "teach": "Teach on Idioma"
+  },
+  "login": {
+    "welcome": "Welcome back",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "remember": "Remember me",
+    "forgot": "Forgot password?",
+    "signIn": "Sign In",
+    "signingIn": "Signing in...",
+    "newTo": "New to Idioma?",
+    "createAccount": "Create an account →",
+    "error": "Invalid email or password."
+  },
+  "signup": {
+    "title": "Create your account",
+    "subtitle": "Start your 14-day free trial",
+    "name": "Full Name",
+    "namePlaceholder": "Enter your name",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "Min. 8 characters",
+    "cta": "Create Account & Continue →",
+    "hasAccount": "Already have an account?",
+    "signIn": "Sign in"
+  },
+  "divider": "or"
+}

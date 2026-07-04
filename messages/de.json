@@ -1,0 +1,44 @@
+{
+  "hero": {
+    "badge": "14-tägige kostenlose Testphase — keine Kreditkarte erforderlich",
+    "line1": "Meistere jede Sprache.",
+    "line2": "In deinem eigenen Tempo.",
+    "subtitle": "Lerne von erstklassigen Dozenten. Strukturierte Kurse, intelligente Karteikarten und echte Fortschrittsverfolgung — alles an einem Ort.",
+    "placeholder": "E-Mail-Adresse",
+    "cta": "Loslegen →",
+    "trust1": "Keine Kreditkarte",
+    "trust2": "Jederzeit kündbar",
+    "trust3": "Über 1.000 Kurse"
+  },
+  "header": {
+    "teach": "Auf Idioma unterrichten"
+  },
+  "login": {
+    "welcome": "Willkommen zurück",
+    "email": "E-Mail",
+    "emailPlaceholder": "du@beispiel.de",
+    "password": "Passwort",
+    "passwordPlaceholder": "Passwort eingeben",
+    "remember": "Angemeldet bleiben",
+    "forgot": "Passwort vergessen?",
+    "signIn": "Anmelden",
+    "signingIn": "Anmeldung...",
+    "newTo": "Neu bei Idioma?",
+    "createAccount": "Konto erstellen →",
+    "error": "Ungültige E-Mail oder Passwort."
+  },
+  "signup": {
+    "title": "Konto erstellen",
+    "subtitle": "Starte deine 14-tägige Testphase",
+    "name": "Vollständiger Name",
+    "namePlaceholder": "Name eingeben",
+    "email": "E-Mail",
+    "emailPlaceholder": "du@beispiel.de",
+    "password": "Passwort",
+    "passwordPlaceholder": "Mind. 8 Zeichen",
+    "cta": "Konto erstellen & fortfahren →",
+    "hasAccount": "Hast du bereits ein Konto?",
+    "signIn": "Anmelden"
+  },
+  "divider": "oder"
+}

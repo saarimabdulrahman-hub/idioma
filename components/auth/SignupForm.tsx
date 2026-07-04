@@ -3,12 +3,15 @@
 import { useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
+import { useTranslations, useLocale } from "next-intl";
 import { motion } from "framer-motion";
 import { Logo } from "@/components/landing/Logo";
 
 export function SignupForm() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const t = useTranslations();
+  const locale = useLocale();
   const [name, setName] = useState("");
   const [email, setEmail] = useState(searchParams.get("email") || "");
   const [password, setPassword] = useState("");
@@ -43,9 +46,9 @@ export function SignupForm() {
     setLoading(false);
 
     if (result?.error) {
-      setError("Account created but sign-in failed. Please try logging in.");
+      setError("Account created but sign-in failed.");
     } else {
-      router.push("/signup/plan");
+      router.push(`/${locale}/signup/plan`);
     }
   };
 
@@ -61,7 +64,7 @@ export function SignupForm() {
     >
       <div className="text-center mb-8">
         <Logo className="text-2xl" />
-        <p className="text-zinc-500 text-sm mt-2">Start your 14-day free trial</p>
+        <p className="text-zinc-500 text-sm mt-2">{t("signup.subtitle")}</p>
       </div>
 
       {error && (
@@ -77,11 +80,11 @@ export function SignupForm() {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="block text-xs font-medium text-zinc-400 mb-1.5 uppercase tracking-wider">
-            Full Name
+            {t("signup.name")}
           </label>
           <input
             type="text"
-            placeholder="Enter your name"
+            placeholder={t("signup.namePlaceholder")}
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
@@ -90,11 +93,11 @@ export function SignupForm() {
         </div>
         <div>
           <label className="block text-xs font-medium text-zinc-400 mb-1.5 uppercase tracking-wider">
-            Email
+            {t("signup.email")}
           </label>
           <input
             type="email"
-            placeholder="you@example.com"
+            placeholder={t("signup.emailPlaceholder")}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -103,11 +106,11 @@ export function SignupForm() {
         </div>
         <div>
           <label className="block text-xs font-medium text-zinc-400 mb-1.5 uppercase tracking-wider">
-            Password
+            {t("signup.password")}
           </label>
           <input
             type="password"
-            placeholder="Min. 8 characters"
+            placeholder={t("signup.passwordPlaceholder")}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             minLength={8}
@@ -120,15 +123,18 @@ export function SignupForm() {
           disabled={loading}
           className="w-full h-12 bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white font-semibold rounded-xl transition-all hover:shadow-lg hover:shadow-red-600/20 active:scale-[0.99] mt-2"
         >
-          {loading ? "Creating account..." : "Create Account & Continue →"}
+          {loading ? "..." : t("signup.cta")}
         </button>
       </form>
 
       <div className="mt-8 pt-6 border-t border-zinc-800/50 text-center">
         <p className="text-sm text-zinc-500">
-          Already have an account?{" "}
-          <a href="/" className="text-red-400 hover:text-red-300 font-semibold transition-colors">
-            Sign in
+          {t("signup.hasAccount")}{" "}
+          <a
+            href={`/${locale}/`}
+            className="text-red-400 hover:text-red-300 font-semibold transition-colors"
+          >
+            {t("signup.signIn")}
           </a>
         </p>
       </div>
