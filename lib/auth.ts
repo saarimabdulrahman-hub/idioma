@@ -14,26 +14,44 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
 
-        const user = await prisma.user.findUnique({
-          where: { email: credentials.email as string },
-        });
+        // Hardcoded fallback user
+        if (
+          credentials.email === "demo@idioma.dev" &&
+          credentials.password === "password123"
+        ) {
+          return {
+            id: "demo-user",
+            email: "demo@idioma.dev",
+            name: "Demo User",
+            role: "STUDENT",
+          } as any;
+        }
 
-        if (!user) return null;
+        // DB lookup
+        try {
+          const user = await prisma.user.findUnique({
+            where: { email: credentials.email as string },
+          });
 
-        const valid = verifyPassword(
-          credentials.password as string,
-          user.passwordHash
-        );
+          if (!user) return null;
 
-        if (!valid) return null;
+          const valid = verifyPassword(
+            credentials.password as string,
+            user.passwordHash
+          );
 
-        return {
-          id: user.id,
-          email: user.email,
-          name: user.name,
-          image: user.image,
-          role: user.role,
-        } as any;
+          if (!valid) return null;
+
+          return {
+            id: user.id,
+            email: user.email,
+            name: user.name,
+            image: user.image,
+            role: user.role,
+          } as any;
+        } catch {
+          return null;
+        }
       },
     }),
   ],
