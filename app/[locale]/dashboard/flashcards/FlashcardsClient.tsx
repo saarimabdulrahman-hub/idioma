@@ -22,12 +22,12 @@ export function FlashcardsClient({ cards }: { cards: Card[] }) {
   if (cards.length === 0) {
     return (
       <div className="max-w-lg mx-auto">
-        <div className="bg-zinc-900/60 border border-zinc-800/50 rounded-3xl p-16 text-center">
+        <div className="bg-navy-900/60 border border-navy-800/50 rounded-3xl p-16 text-center">
           <div className="w-20 h-20 bg-green-500/10 rounded-3xl flex items-center justify-center mx-auto mb-4">
             <span className="text-4xl">🎉</span>
           </div>
           <h2 className="text-xl font-bold mb-2">All caught up!</h2>
-          <p className="text-zinc-400 text-sm">
+          <p className="text-slate-400 text-sm">
             No cards due today. Come back tomorrow or add more words from your courses.
           </p>
         </div>
@@ -41,13 +41,13 @@ export function FlashcardsClient({ cards }: { cards: Card[] }) {
         <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          className="bg-zinc-900/60 border border-zinc-800/50 rounded-3xl p-16 text-center"
+          className="bg-navy-900/60 border border-navy-800/50 rounded-3xl p-16 text-center"
         >
           <div className="w-20 h-20 bg-green-500/10 rounded-3xl flex items-center justify-center mx-auto mb-4">
             <span className="text-4xl">✅</span>
           </div>
           <h2 className="text-xl font-bold mb-2">Session complete!</h2>
-          <p className="text-zinc-400 mb-6">You reviewed {cards.length} cards. Great work.</p>
+          <p className="text-slate-400 mb-6">You reviewed {cards.length} cards. Great work.</p>
           <button
             onClick={() => { setIndex(0); setRevealed(false); setDone(false); }}
             className="bg-red-600 hover:bg-red-500 text-white font-semibold px-6 py-2.5 rounded-xl transition-all hover:shadow-lg hover:shadow-red-600/20 text-sm active:scale-[0.98]"
@@ -98,14 +98,14 @@ export function FlashcardsClient({ cards }: { cards: Card[] }) {
     <div className="max-w-lg mx-auto">
       {/* Progress bar */}
       <div className="flex items-center gap-3 mb-10">
-        <div className="flex-1 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+        <div className="flex-1 h-1.5 bg-navy-800 rounded-full overflow-hidden">
           <motion.div
             className="h-full bg-red-500 rounded-full"
             initial={{ width: `${(index / cards.length) * 100}%` }}
             animate={{ width: `${((index + 1) / cards.length) * 100}%` }}
           />
         </div>
-        <span className="text-xs text-zinc-500 font-medium tabular-nums">
+        <span className="text-xs text-slate-500 font-medium tabular-nums">
           {index + 1}/{cards.length}
         </span>
       </div>
@@ -135,12 +135,12 @@ export function FlashcardsClient({ cards }: { cards: Card[] }) {
             >
               {/* Front */}
               <div
-                className={`bg-gradient-to-br from-zinc-900 to-zinc-900/90 border border-zinc-800/50 rounded-3xl p-16 text-center ${
+                className={`bg-gradient-to-br from-navy-900 to-navy-900/90 border border-navy-800/50 rounded-3xl p-16 text-center ${
                   revealed ? "invisible" : ""
                 }`}
                 style={{ backfaceVisibility: "hidden" }}
               >
-                <p className="text-xs text-zinc-600 font-medium uppercase tracking-widest mb-6">
+                <p className="text-xs text-slate-600 font-medium uppercase tracking-widest mb-6">
                   Tap to reveal
                 </p>
                 <p className="text-5xl font-extrabold tracking-tight">{card.front}</p>
@@ -148,10 +148,10 @@ export function FlashcardsClient({ cards }: { cards: Card[] }) {
 
               {/* Back */}
               <div
-                className="absolute inset-0 bg-gradient-to-br from-zinc-900 to-zinc-800/90 border border-zinc-700/50 rounded-3xl p-16 text-center"
+                className="absolute inset-0 bg-gradient-to-br from-navy-900 to-navy-800/90 border border-navy-700/50 rounded-3xl p-16 text-center"
                 style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
               >
-                <p className="text-xs text-zinc-600 font-medium uppercase tracking-widest mb-6">
+                <p className="text-xs text-slate-600 font-medium uppercase tracking-widest mb-6">
                   Answer
                 </p>
                 <p className="text-4xl font-extrabold text-green-400 tracking-tight">

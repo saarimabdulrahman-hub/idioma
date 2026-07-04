@@ -37,7 +37,7 @@ export function LoginForm() {
   };
 
   const inputClass =
-    "w-full h-12 px-4 bg-zinc-800/50 border border-zinc-700/60 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/40 focus:ring-2 focus:ring-red-500/10 transition-all text-sm";
+    "w-full h-12 px-4 bg-navy-800/50 border border-navy-700/60 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-red-500/40 focus:ring-2 focus:ring-red-500/10 transition-all text-sm";
 
   return (
     <motion.div
@@ -48,12 +48,12 @@ export function LoginForm() {
       {/* Mobile-only branding */}
       <div className="lg:hidden mb-8">
         <h2 className="text-2xl font-bold">Welcome back</h2>
-        <p className="text-zinc-400 text-sm mt-1">Pick up where you left off.</p>
+        <p className="text-slate-400 text-sm mt-1">Pick up where you left off.</p>
       </div>
 
       <div className="mb-8">
         <h1 className="text-2xl font-bold tracking-tight">Sign in to Idioma</h1>
-        <p className="text-zinc-400 text-sm mt-1">
+        <p className="text-slate-400 text-sm mt-1">
           Don&apos;t have an account?{" "}
           <a
             href={`/${locale}/signup`}
@@ -76,7 +76,7 @@ export function LoginForm() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-semibold text-zinc-400 mb-1.5 uppercase tracking-wider">
+          <label className="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">
             {t("login.email")}
           </label>
           <input
@@ -91,7 +91,7 @@ export function LoginForm() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-zinc-400 mb-1.5 uppercase tracking-wider">
+          <label className="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">
             {t("login.password")}
           </label>
           <div className="relative">
@@ -107,7 +107,7 @@ export function LoginForm() {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 transition-colors text-xs font-medium"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors text-xs font-medium"
               tabIndex={-1}
             >
               {showPassword ? "Hide" : "Show"}
@@ -116,16 +116,16 @@ export function LoginForm() {
         </div>
 
         <div className="flex items-center justify-between text-xs pt-1">
-          <label className="flex items-center gap-2 text-zinc-400 cursor-pointer">
+          <label className="flex items-center gap-2 text-slate-400 cursor-pointer">
             <input
               type="checkbox"
-              className="rounded border-zinc-600 bg-zinc-800 accent-red-600"
+              className="rounded border-slate-600 bg-navy-800 accent-red-600"
             />
             {t("login.remember")}
           </label>
           <a
             href="#"
-            className="text-zinc-400 hover:text-red-400 transition-colors font-medium"
+            className="text-slate-400 hover:text-red-400 transition-colors font-medium"
           >
             {t("login.forgot")}
           </a>
@@ -142,9 +142,9 @@ export function LoginForm() {
 
       {/* Divider */}
       <div className="flex items-center gap-4 my-8">
-        <div className="flex-1 h-px bg-zinc-800" />
-        <span className="text-xs text-zinc-600 uppercase tracking-wider">or continue with</span>
-        <div className="flex-1 h-px bg-zinc-800" />
+        <div className="flex-1 h-px bg-navy-800" />
+        <span className="text-xs text-slate-600 uppercase tracking-wider">or continue with</span>
+        <div className="flex-1 h-px bg-navy-800" />
       </div>
 
       {/* Social buttons (non-functional, but adds premium feel) */}
@@ -158,7 +158,7 @@ export function LoginForm() {
             key={label}
             type="button"
             disabled
-            className="h-11 flex items-center justify-center gap-2 bg-zinc-800/50 border border-zinc-700/40 rounded-xl text-sm text-zinc-400 opacity-60 cursor-not-allowed transition-all"
+            className="h-11 flex items-center justify-center gap-2 bg-navy-800/50 border border-navy-700/40 rounded-xl text-sm text-slate-400 opacity-60 cursor-not-allowed transition-all"
           >
             <span className="text-base font-medium">{icon}</span>
             <span className="hidden sm:inline">{label}</span>

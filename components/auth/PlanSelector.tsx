@@ -31,21 +31,21 @@ export function PlanSelector() {
       className="max-w-5xl mx-auto px-4 py-12"
     >
       <h1 className="text-4xl font-extrabold text-center mb-1">Choose your plan</h1>
-      <p className="text-zinc-400 text-center mb-8">
+      <p className="text-slate-400 text-center mb-8">
         14-day free trial on all plans. Cancel anytime.
       </p>
 
       {/* Billing toggle */}
       <div className="flex justify-center mb-10">
-        <div className="bg-zinc-800/80 rounded-xl p-1 flex gap-1">
+        <div className="bg-navy-800/80 rounded-xl p-1 flex gap-1">
           {(["MONTHLY", "ANNUAL"] as const).map((b) => (
             <button
               key={b}
               onClick={() => setBilling(b)}
               className={`px-5 py-2 rounded-lg text-sm font-semibold transition-all ${
                 billing === b
-                  ? "bg-zinc-700 text-white shadow-sm"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-navy-700 text-white shadow-sm"
+                  : "text-slate-400 hover:text-slate-200"
               }`}
             >
               {b === "MONTHLY" ? "Monthly" : "Annual"}
@@ -71,7 +71,7 @@ export function PlanSelector() {
               className={`relative rounded-2xl border-2 p-6 cursor-pointer transition-all ${
                 isSelected
                   ? "border-red-500 bg-red-600/5 shadow-lg shadow-red-600/10"
-                  : "border-zinc-800 bg-zinc-900/60 hover:border-zinc-600"
+                  : "border-navy-800 bg-navy-900/60 hover:border-slate-600"
               }`}
             >
               {plan.popular && (
@@ -81,20 +81,20 @@ export function PlanSelector() {
               )}
 
               <h3 className="text-xl font-bold mb-1">{plan.name}</h3>
-              <p className="text-zinc-500 text-sm mb-5">{plan.levels}</p>
+              <p className="text-slate-500 text-sm mb-5">{plan.levels}</p>
 
               <div className="mb-5">
                 <span className="text-5xl font-extrabold tracking-tight">
                   ${price}
                 </span>
-                <span className="text-zinc-500 text-sm ml-0.5">
+                <span className="text-slate-500 text-sm ml-0.5">
                   {billing === "MONTHLY" ? "/mo" : "/yr"}
                 </span>
               </div>
 
               <ul className="space-y-2.5 mb-6">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm text-zinc-300">
+                  <li key={f} className="flex items-start gap-2.5 text-sm text-slate-300">
                     <Icon name="check" className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />
                     {f}
                   </li>
@@ -107,7 +107,7 @@ export function PlanSelector() {
                 className={`w-full h-11 rounded-lg font-semibold text-sm transition-all active:scale-[0.98] ${
                   isSelected
                     ? "bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-600/20"
-                    : "bg-zinc-800 hover:bg-zinc-700 text-white"
+                    : "bg-navy-800 hover:bg-navy-700 text-white"
                 }`}
               >
                 {isSelected ? (loading ? "Redirecting..." : "Start Free Trial") : "Select"}
@@ -117,7 +117,7 @@ export function PlanSelector() {
         })}
       </div>
 
-      <p className="text-zinc-600 text-xs text-center">
+      <p className="text-slate-600 text-xs text-center">
         You won&apos;t be charged until your trial ends. We&apos;ll remind you 3 days before.
       </p>
     </motion.div>

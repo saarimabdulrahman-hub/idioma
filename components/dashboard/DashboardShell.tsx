@@ -8,7 +8,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     <SessionProvider>
       <div className="flex min-h-screen">
         <Sidebar />
-        <main className="flex-1 bg-zinc-950 p-8 overflow-auto">{children}</main>
+        <main className="flex-1 bg-navy-950 p-8 overflow-auto">{children}</main>
       </div>
     </SessionProvider>
   );

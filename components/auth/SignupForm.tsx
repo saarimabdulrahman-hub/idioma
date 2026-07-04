@@ -54,18 +54,18 @@ export function SignupForm() {
   };
 
   const inputClass =
-    "w-full h-12 px-4 bg-zinc-800/60 border border-zinc-700/60 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/40 focus:ring-2 focus:ring-red-500/10 transition-all text-sm";
+    "w-full h-12 px-4 bg-navy-800/60 border border-navy-700/60 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-red-500/40 focus:ring-2 focus:ring-red-500/10 transition-all text-sm";
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="bg-zinc-900/50 backdrop-blur-2xl border border-zinc-800/40 rounded-3xl p-8 shadow-2xl shadow-black/30"
+      className="bg-navy-900/50 backdrop-blur-2xl border border-navy-800/40 rounded-3xl p-8 shadow-2xl shadow-black/30"
     >
       <div className="text-center mb-8">
         <Logo className="text-2xl" />
-        <p className="text-zinc-500 text-sm mt-2">Start learning today.</p>
+        <p className="text-slate-500 text-sm mt-2">Start learning today.</p>
       </div>
 
       {error && (
@@ -80,7 +80,7 @@ export function SignupForm() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-zinc-400 mb-1.5 uppercase tracking-wider">
+          <label className="block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider">
             {t("signup.name")}
           </label>
           <input
@@ -93,7 +93,7 @@ export function SignupForm() {
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-zinc-400 mb-1.5 uppercase tracking-wider">
+          <label className="block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider">
             {t("signup.email")}
           </label>
           <input
@@ -106,7 +106,7 @@ export function SignupForm() {
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-zinc-400 mb-1.5 uppercase tracking-wider">
+          <label className="block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider">
             {t("signup.password")}
           </label>
           <div className="relative">
@@ -122,7 +122,7 @@ export function SignupForm() {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 transition-colors text-xs font-medium"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors text-xs font-medium"
               tabIndex={-1}
             >
               {showPassword ? "Hide" : "Show"}
@@ -138,8 +138,8 @@ export function SignupForm() {
         </button>
       </form>
 
-      <div className="mt-8 pt-6 border-t border-zinc-800/50 text-center">
-        <p className="text-sm text-zinc-500">
+      <div className="mt-8 pt-6 border-t border-navy-800/50 text-center">
+        <p className="text-sm text-slate-500">
           {t("signup.hasAccount")}{" "}
           <a
             href={`/${locale}/`}

@@ -30,9 +30,9 @@ export default async function EarningsPage() {
           { label: "Your Earnings (85%)", value: `$${(yourEarnings / 100).toFixed(2)}`, icon: "💵" },
           { label: "Platform Fee (15%)", value: `$${(platformFee / 100).toFixed(2)}`, icon: "🏢" },
         ].map((s) => (
-          <div key={s.label} className="bg-zinc-900 border border-zinc-800 rounded-lg p-5">
+          <div key={s.label} className="bg-navy-900 border border-navy-800 rounded-lg p-5">
             <div className="flex items-center justify-between mb-2">
-              <p className="text-zinc-400 text-sm">{s.label}</p>
+              <p className="text-slate-400 text-sm">{s.label}</p>
               <span className="text-xl">{s.icon}</span>
             </div>
             <p className="text-3xl font-bold">{s.value}</p>
@@ -41,10 +41,10 @@ export default async function EarningsPage() {
       </div>
 
       <h2 className="text-xl font-semibold mb-4">Revenue by Course</h2>
-      <div className="bg-zinc-900 border border-zinc-800 rounded-lg overflow-hidden">
+      <div className="bg-navy-900 border border-navy-800 rounded-lg overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-zinc-800 text-left text-zinc-400">
+            <tr className="border-b border-navy-800 text-left text-slate-400">
               <th className="px-4 py-3">Course</th>
               <th className="px-4 py-3">Students</th>
               <th className="px-4 py-3">Revenue</th>
@@ -54,7 +54,7 @@ export default async function EarningsPage() {
             {courses.map((course) => {
               const rev = course.enrollments.reduce((s, e) => s + e.price, 0);
               return (
-                <tr key={course.id} className="border-b border-zinc-800/50">
+                <tr key={course.id} className="border-b border-navy-800/50">
                   <td className="px-4 py-3">{course.title}</td>
                   <td className="px-4 py-3">{course._count.enrollments}</td>
                   <td className="px-4 py-3">${(rev / 100).toFixed(2)}</td>
@@ -63,7 +63,7 @@ export default async function EarningsPage() {
             })}
             {courses.length === 0 && (
               <tr>
-                <td colSpan={3} className="px-4 py-8 text-center text-zinc-400">
+                <td colSpan={3} className="px-4 py-8 text-center text-slate-400">
                   No revenue yet. Publish a course to start earning.
                 </td>
               </tr>

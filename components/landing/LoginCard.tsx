@@ -37,7 +37,7 @@ export function LoginCard() {
   };
 
   const inputClass =
-    "w-full h-12 px-4 bg-zinc-800/60 border border-zinc-700/60 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/40 focus:ring-2 focus:ring-red-500/10 transition-all text-sm";
+    "w-full h-12 px-4 bg-navy-800/60 border border-navy-700/60 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-red-500/40 focus:ring-2 focus:ring-red-500/10 transition-all text-sm";
 
   return (
     <motion.div
@@ -46,10 +46,10 @@ export function LoginCard() {
       transition={{ duration: 0.6, delay: 0.3 }}
       className="max-w-md mx-auto px-4 pb-32"
     >
-      <div className="bg-zinc-900/50 backdrop-blur-2xl border border-zinc-800/40 rounded-3xl p-8 shadow-2xl shadow-black/30">
+      <div className="bg-navy-900/50 backdrop-blur-2xl border border-navy-800/40 rounded-3xl p-8 shadow-2xl shadow-black/30">
         <div className="text-center mb-8">
           <Logo className="text-2xl" />
-          <p className="text-zinc-500 text-sm mt-2">{t("login.welcome")}</p>
+          <p className="text-slate-500 text-sm mt-2">{t("login.welcome")}</p>
         </div>
 
         {error && (
@@ -64,7 +64,7 @@ export function LoginCard() {
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-zinc-400 mb-1.5 uppercase tracking-wider">
+            <label className="block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider">
               {t("login.email")}
             </label>
             <input
@@ -77,7 +77,7 @@ export function LoginCard() {
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-zinc-400 mb-1.5 uppercase tracking-wider">
+            <label className="block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wider">
               {t("login.password")}
             </label>
             <input
@@ -91,11 +91,11 @@ export function LoginCard() {
           </div>
 
           <div className="flex items-center justify-between text-xs pt-1">
-            <label className="flex items-center gap-2 text-zinc-400 cursor-pointer">
-              <input type="checkbox" className="rounded border-zinc-600 bg-zinc-800 accent-red-600" />
+            <label className="flex items-center gap-2 text-slate-400 cursor-pointer">
+              <input type="checkbox" className="rounded border-slate-600 bg-navy-800 accent-red-600" />
               {t("login.remember")}
             </label>
-            <a href="#" className="text-zinc-500 hover:text-red-400 transition-colors font-medium">
+            <a href="#" className="text-slate-500 hover:text-red-400 transition-colors font-medium">
               {t("login.forgot")}
             </a>
           </div>

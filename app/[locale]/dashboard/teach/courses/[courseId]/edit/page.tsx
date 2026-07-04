@@ -94,13 +94,13 @@ export default function EditCoursePage() {
     setSaving(false);
   };
 
-  if (loading) return <div className="text-zinc-400">Loading...</div>;
+  if (loading) return <div className="text-slate-400">Loading...</div>;
 
   return (
     <div className="max-w-4xl">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <button onClick={() => router.back()} className="text-sm text-zinc-400 hover:text-white mb-1">
+          <button onClick={() => router.back()} className="text-sm text-slate-400 hover:text-white mb-1">
             ← Back
           </button>
           <h1 className="text-3xl font-bold">Edit Course</h1>
@@ -118,7 +118,7 @@ export default function EditCoursePage() {
       </div>
 
       {/* Basic details */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6 mb-6 space-y-4">
+      <div className="bg-navy-900 border border-navy-800 rounded-lg p-6 mb-6 space-y-4">
         <Input label="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
         <Input label="Description" value={description} onChange={(e) => setDescription(e.target.value)} />
         <div className="flex gap-4">
@@ -126,20 +126,20 @@ export default function EditCoursePage() {
           <Input label="Level" value={level} onChange={(e) => setLevel(e.target.value)} />
           <Input label="Price (USD)" type="number" value={price} onChange={(e) => setPrice(parseFloat(e.target.value) || 0)} />
         </div>
-        <p className="text-sm text-zinc-400">
+        <p className="text-sm text-slate-400">
           Status: <span className={status === "PUBLISHED" ? "text-green-400" : "text-yellow-400"}>{status}</span>
         </p>
       </div>
 
       {/* Sections & Lessons (simplified — full builder would be more elaborate) */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6 mb-6">
+      <div className="bg-navy-900 border border-navy-800 rounded-lg p-6 mb-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-semibold">Sections & Lessons</h2>
           <Button variant="ghost" size="sm" onClick={addSection}>+ Add Section</Button>
         </div>
 
         {sections.map((section, si) => (
-          <div key={si} className="border border-zinc-800 rounded-lg p-4 mb-3">
+          <div key={si} className="border border-navy-800 rounded-lg p-4 mb-3">
             <Input
               placeholder="Section title"
               value={section.title}
@@ -151,7 +151,7 @@ export default function EditCoursePage() {
               className="mb-3"
             />
             {section.lessons.map((lesson, li) => (
-              <div key={li} className="ml-4 border-l border-zinc-700 pl-4 mb-2">
+              <div key={li} className="ml-4 border-l border-navy-700 pl-4 mb-2">
                 <Input
                   placeholder="Lesson title"
                   value={lesson.title}

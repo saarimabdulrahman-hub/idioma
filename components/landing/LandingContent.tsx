@@ -50,7 +50,7 @@ export function LandingContent() {
   };
 
   const inputClass =
-    "w-full h-12 px-4 bg-zinc-800/60 border border-zinc-700/60 rounded-xl text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/40 focus:ring-2 focus:ring-red-500/10 transition-all text-sm";
+    "w-full h-12 px-4 bg-navy-800/60 border border-navy-700/60 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-red-500/40 focus:ring-2 focus:ring-red-500/10 transition-all text-sm";
 
   return (
     <motion.div
@@ -73,7 +73,7 @@ export function LandingContent() {
           </span>
         </h1>
 
-        <p className="text-base sm:text-lg text-zinc-400 mt-6 max-w-xl mx-auto leading-relaxed">
+        <p className="text-base sm:text-lg text-slate-400 mt-6 max-w-xl mx-auto leading-relaxed">
           {t("hero.subtitle")}
         </p>
       </div>
@@ -85,13 +85,13 @@ export function LandingContent() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.3, duration: 0.5 }}
-          className="bg-zinc-900/50 backdrop-blur-2xl border border-zinc-800/40 rounded-3xl p-7 shadow-2xl shadow-black/30"
+          className="bg-navy-900/50 backdrop-blur-2xl border border-navy-800/40 rounded-3xl p-7 shadow-2xl shadow-black/30"
         >
-          <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-3">
+          <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">
             New here?
           </p>
           <h2 className="text-2xl font-bold mb-1">{t("signup.title")}</h2>
-          <p className="text-sm text-zinc-400 mb-6">Start learning today.</p>
+          <p className="text-sm text-slate-400 mb-6">Start learning today.</p>
 
           <div className="space-y-3">
             <input
@@ -110,7 +110,7 @@ export function LandingContent() {
             </button>
           </div>
 
-          <div className="flex items-center gap-5 mt-6 text-xs text-zinc-600">
+          <div className="flex items-center gap-5 mt-6 text-xs text-slate-500">
             <span>✓ 1,000+ courses</span>
             <span>✓ Learn at your pace</span>
           </div>
@@ -121,13 +121,13 @@ export function LandingContent() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.4, duration: 0.5 }}
-          className="bg-zinc-900/50 backdrop-blur-2xl border border-zinc-800/40 rounded-3xl p-7 shadow-2xl shadow-black/30"
+          className="bg-navy-900/50 backdrop-blur-2xl border border-navy-800/40 rounded-3xl p-7 shadow-2xl shadow-black/30"
         >
-          <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-3">
+          <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">
             Already a user?
           </p>
           <h2 className="text-2xl font-bold mb-1">{t("login.welcome")}</h2>
-          <p className="text-sm text-zinc-400 mb-6">Pick up where you left off.</p>
+          <p className="text-sm text-slate-400 mb-6">Pick up where you left off.</p>
 
           {error && (
             <motion.div
@@ -160,18 +160,18 @@ export function LandingContent() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 transition-colors text-xs font-medium"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors text-xs font-medium"
                 tabIndex={-1}
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
             </div>
             <div className="flex items-center justify-between text-xs pt-1">
-              <label className="flex items-center gap-2 text-zinc-400 cursor-pointer">
-                <input type="checkbox" className="rounded border-zinc-600 bg-zinc-800 accent-red-600" />
+              <label className="flex items-center gap-2 text-slate-400 cursor-pointer">
+                <input type="checkbox" className="rounded border-slate-500 bg-navy-800 accent-red-600" />
                 {t("login.remember")}
               </label>
-              <a href="#" className="text-zinc-500 hover:text-red-400 transition-colors">
+              <a href="#" className="text-slate-500 hover:text-red-400 transition-colors">
                 {t("login.forgot")}
               </a>
             </div>

@@ -28,10 +28,10 @@ export default function LoginPage() {
                 you left off.
               </span>
             </h2>
-            <p className="text-zinc-400 text-lg leading-relaxed">
+            <p className="text-slate-400 text-lg leading-relaxed">
               Continue your language journey. Your courses, progress, and flashcards are waiting.
             </p>
-            <div className="flex gap-6 mt-10 text-sm text-zinc-500">
+            <div className="flex gap-6 mt-10 text-sm text-slate-500">
               <span>✓ 1,000+ courses</span>
               <span>✓ 50+ languages</span>
             </div>
@@ -39,7 +39,7 @@ export default function LoginPage() {
         </div>
 
         {/* Right — form */}
-        <div className="flex-1 flex items-center justify-center px-6 py-20 lg:px-12 lg:bg-zinc-950/30 lg:backdrop-blur-sm">
+        <div className="flex-1 flex items-center justify-center px-6 py-20 lg:px-12 lg:bg-navy-950/30 lg:backdrop-blur-sm">
           <div className="w-full max-w-sm">
             <LoginForm />
           </div>

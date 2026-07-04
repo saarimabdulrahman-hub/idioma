@@ -2,7 +2,7 @@ export function BackgroundImage() {
   return (
     <div className="fixed inset-0 -z-10">
       {/* Dark base */}
-      <div className="absolute inset-0 bg-zinc-950" />
+      <div className="absolute inset-0 bg-navy-950" />
 
       {/* Subtle grid pattern */}
       <div
@@ -19,7 +19,7 @@ export function BackgroundImage() {
       <div className="absolute bottom-0 left-0 w-[500px] h-[400px] bg-red-900/15 rounded-full blur-[100px]" />
 
       {/* Dark overlay gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/40 via-zinc-950/80 to-zinc-950" />
+      <div className="absolute inset-0 bg-gradient-to-b from-navy-950/40 via-navy-950/80 to-navy-950" />
     </div>
   );
 }

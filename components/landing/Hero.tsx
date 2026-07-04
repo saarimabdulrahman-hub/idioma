@@ -47,7 +47,7 @@ export function Hero() {
         </span>
       </h1>
 
-      <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-xl leading-relaxed">
+      <p className="text-lg md:text-xl text-slate-400 mb-10 max-w-xl leading-relaxed">
         {t("hero.subtitle")}
       </p>
 
@@ -59,7 +59,7 @@ export function Hero() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleGetStarted()}
-            className="w-full h-14 px-5 bg-zinc-900/70 border border-zinc-700/50 rounded-2xl text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/30 focus:ring-4 focus:ring-red-500/10 transition-all text-base"
+            className="w-full h-14 px-5 bg-navy-900/70 border border-navy-700/50 rounded-2xl text-white placeholder-slate-500 focus:outline-none focus:border-red-500/30 focus:ring-4 focus:ring-red-500/10 transition-all text-base"
           />
         </div>
         <button
@@ -70,7 +70,7 @@ export function Hero() {
         </button>
       </div>
 
-      <div className="flex items-center gap-6 mt-8 text-xs text-zinc-600">
+      <div className="flex items-center gap-6 mt-8 text-xs text-slate-600">
         <span>✓ {t("hero.trust1")}</span>
         <span>✓ {t("hero.trust2")}</span>
         <span>✓ {t("hero.trust3")}</span>

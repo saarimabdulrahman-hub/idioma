@@ -37,7 +37,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
       value={locale}
       onChange={(e) => handleChange(e.target.value)}
       disabled={isPending}
-      className={`bg-zinc-900/60 border border-zinc-700/50 rounded-lg px-3 py-1.5 text-sm text-zinc-400 hover:text-white focus:outline-none cursor-pointer transition-colors ${className}`}
+      className={`bg-navy-900/60 border border-navy-700/50 rounded-lg px-3 py-1.5 text-sm text-slate-400 hover:text-white focus:outline-none cursor-pointer transition-colors ${className}`}
     >
       {Object.entries(LOCALES).map(([code, label]) => (
         <option key={code} value={code}>

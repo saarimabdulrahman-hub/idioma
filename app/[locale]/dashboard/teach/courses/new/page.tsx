@@ -61,11 +61,11 @@ export default function NewCoursePage() {
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm text-zinc-400 mb-1">Language</label>
+            <label className="block text-sm text-slate-400 mb-1">Language</label>
             <select
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
-              className="w-full px-4 py-3 bg-zinc-800 border border-zinc-600 rounded text-white focus:outline-none focus:border-white"
+              className="w-full px-4 py-3 bg-navy-800 border border-slate-600 rounded text-white focus:outline-none focus:border-white"
             >
               {LANGUAGES.map((l) => (
                 <option key={l} value={l}>{l}</option>
@@ -73,11 +73,11 @@ export default function NewCoursePage() {
             </select>
           </div>
           <div>
-            <label className="block text-sm text-zinc-400 mb-1">Level</label>
+            <label className="block text-sm text-slate-400 mb-1">Level</label>
             <select
               value={level}
               onChange={(e) => setLevel(e.target.value)}
-              className="w-full px-4 py-3 bg-zinc-800 border border-zinc-600 rounded text-white focus:outline-none focus:border-white"
+              className="w-full px-4 py-3 bg-navy-800 border border-slate-600 rounded text-white focus:outline-none focus:border-white"
             >
               {LEVELS.map((l) => (
                 <option key={l} value={l}>{l}</option>
@@ -87,25 +87,25 @@ export default function NewCoursePage() {
         </div>
 
         <div>
-          <label className="block text-sm text-zinc-400 mb-1">Description</label>
+          <label className="block text-sm text-slate-400 mb-1">Description</label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={4}
-            className="w-full px-4 py-3 bg-zinc-800 border border-zinc-600 rounded text-white placeholder-zinc-500 focus:outline-none focus:border-white resize-none"
+            className="w-full px-4 py-3 bg-navy-800 border border-slate-600 rounded text-white placeholder-slate-500 focus:outline-none focus:border-white resize-none"
             placeholder="Describe what students will learn..."
           />
         </div>
 
         <div>
-          <label className="block text-sm text-zinc-400 mb-1">Price (USD)</label>
+          <label className="block text-sm text-slate-400 mb-1">Price (USD)</label>
           <input
             type="number"
             value={price}
             onChange={(e) => setPrice(parseFloat(e.target.value) || 0)}
             min={0}
             step={0.01}
-            className="w-full px-4 py-3 bg-zinc-800 border border-zinc-600 rounded text-white focus:outline-none focus:border-white"
+            className="w-full px-4 py-3 bg-navy-800 border border-slate-600 rounded text-white focus:outline-none focus:border-white"
           />
         </div>
 

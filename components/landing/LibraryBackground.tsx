@@ -2,7 +2,7 @@ export function LibraryBackground() {
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden">
       {/* Base dark layer */}
-      <div className="absolute inset-0 bg-zinc-950" />
+      <div className="absolute inset-0 bg-navy-950" />
 
       {/* Dim library image via SVG pattern */}
       <svg
@@ -105,7 +105,7 @@ export function LibraryBackground() {
       <div
         className="absolute inset-0"
         style={{
-          background: 'radial-gradient(ellipse at 50% 30%, transparent 30%, rgba(9,9,11,0.7) 70%, rgba(9,9,11,0.95) 100%)',
+          background: 'radial-gradient(ellipse at 50% 30%, transparent 30%, rgba(6,11,24,0.7) 70%, rgba(6,11,24,0.95) 100%)',
         }}
       />
 

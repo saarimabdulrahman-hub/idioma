@@ -32,9 +32,9 @@ export function Sidebar() {
     pathname === href || (href !== "/dashboard" && pathname.startsWith(href + "/"));
 
   return (
-    <aside className="w-64 bg-zinc-950/90 backdrop-blur-xl border-r border-zinc-800/30 flex flex-col min-h-screen">
+    <aside className="w-64 bg-navy-950/95 backdrop-blur-xl border-r border-navy-700/30 flex flex-col min-h-screen">
       {/* Logo */}
-      <Link href="/" className="px-5 py-4 border-b border-zinc-800/30 block">
+      <Link href="/" className="px-5 py-4 border-b border-navy-700/30 block">
         <Logo />
       </Link>
 
@@ -42,7 +42,7 @@ export function Sidebar() {
       <nav className="flex-1 px-3 py-4 space-y-6 overflow-y-auto">
         {NAV_ITEMS.map((group) => (
           <div key={group.section}>
-            <p className="px-3 mb-1.5 text-[10px] font-bold text-zinc-600 uppercase tracking-widest">
+            <p className="px-3 mb-1.5 text-[10px] font-bold text-slate-600 uppercase tracking-widest">
               {group.section}
             </p>
             <div className="space-y-0.5">
@@ -55,13 +55,13 @@ export function Sidebar() {
                     className={`group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-all ${
                       active
                         ? "bg-white/[0.06] text-white"
-                        : "text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.03]"
+                        : "text-slate-400 hover:text-slate-200 hover:bg-white/[0.03]"
                     }`}
                   >
                     <Icon
                       name={item.icon}
                       className={`w-4 h-4 transition-colors ${
-                        active ? "text-red-400" : "text-zinc-500 group-hover:text-zinc-400"
+                        active ? "text-red-400" : "text-slate-500 group-hover:text-slate-400"
                       }`}
                     />
                     {item.label}
@@ -77,7 +77,7 @@ export function Sidebar() {
       </nav>
 
       {/* User section */}
-      <div className="px-3 py-3 border-t border-zinc-800/30">
+      <div className="px-3 py-3 border-t border-navy-800/30">
         <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/[0.03]">
           <div className="w-8 h-8 rounded-full bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center text-white text-xs font-bold shrink-0">
             {(session?.user?.name || "U")[0].toUpperCase()}
@@ -86,13 +86,13 @@ export function Sidebar() {
             <p className="text-sm font-medium truncate">
               {session?.user?.name || "User"}
             </p>
-            <p className="text-[11px] text-zinc-500 truncate">
+            <p className="text-[11px] text-slate-500 truncate">
               {session?.user?.email || ""}
             </p>
           </div>
           <button
             onClick={() => signOut({ callbackUrl: "/" })}
-            className="text-zinc-500 hover:text-zinc-300 transition-colors"
+            className="text-slate-500 hover:text-slate-300 transition-colors"
             title="Sign out"
           >
             <Icon name="logout" className="w-4 h-4" />

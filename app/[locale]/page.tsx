@@ -16,7 +16,7 @@ export default function Home() {
         <div className="flex items-center gap-6">
           <Link
             href="/teach"
-            className="text-sm text-zinc-400 hover:text-white transition-colors font-medium"
+            className="text-sm text-slate-400 hover:text-white transition-colors font-medium"
           >
             Teach on Idioma
           </Link>

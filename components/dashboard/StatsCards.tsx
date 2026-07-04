@@ -20,11 +20,11 @@ export function StatsCards({ enrolledCourses, dueCards, completedLessons, avgSco
       {stats.map((s) => (
         <div
           key={s.label}
-          className={`bg-gradient-to-br ${s.color} bg-zinc-900/80 border rounded-2xl p-5 backdrop-blur-sm`}
+          className={`bg-gradient-to-br ${s.color} bg-navy-900/80 border rounded-2xl p-5 backdrop-blur-sm`}
         >
           <div className="flex items-center justify-between mb-3">
-            <p className="text-zinc-400 text-xs font-medium uppercase tracking-wider">{s.label}</p>
-            <Icon name={s.icon} className="w-4 h-4 text-zinc-500" />
+            <p className="text-slate-400 text-xs font-medium uppercase tracking-wider">{s.label}</p>
+            <Icon name={s.icon} className="w-4 h-4 text-slate-500" />
           </div>
           <p className="text-3xl font-extrabold tracking-tight">{s.value}</p>
         </div>

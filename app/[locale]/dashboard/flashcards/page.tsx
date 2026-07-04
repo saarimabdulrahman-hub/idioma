@@ -22,7 +22,7 @@ export default async function FlashcardsPage() {
         </div>
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight">Flashcards</h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-slate-400">
             Spaced repetition · {dueCards.length} cards due today
           </p>
         </div>

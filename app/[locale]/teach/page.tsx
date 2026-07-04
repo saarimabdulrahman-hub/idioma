@@ -11,7 +11,7 @@ export default function TeachPage() {
         <Link href="/" className="text-red-600 text-3xl font-bold tracking-tight">
           Idioma
         </Link>
-        <Link href="/" className="text-sm text-zinc-300 hover:text-white transition-colors">
+        <Link href="/" className="text-sm text-slate-300 hover:text-white transition-colors">
           Back to Idioma
         </Link>
       </header>
@@ -22,7 +22,7 @@ export default function TeachPage() {
           <br />
           <span className="text-red-500">Earn What You Deserve.</span>
         </h1>
-        <p className="text-xl text-zinc-300 mb-8 max-w-xl mx-auto">
+        <p className="text-xl text-slate-300 mb-8 max-w-xl mx-auto">
           Create courses in any language, set your own prices, and reach
           students worldwide. We handle payments, you focus on teaching.
         </p>
@@ -55,10 +55,10 @@ export default function TeachPage() {
               desc: "You keep 85% of every sale. Track your earnings, students, and growth from your instructor dashboard.",
             },
           ].map((item) => (
-            <div key={item.step} className="bg-black/40 border border-zinc-700 rounded-lg p-6">
+            <div key={item.step} className="bg-black/40 border border-navy-700 rounded-lg p-6">
               <div className="text-red-500 text-2xl font-bold mb-3">{item.step}</div>
               <h3 className="font-semibold mb-2">{item.title}</h3>
-              <p className="text-sm text-zinc-400">{item.desc}</p>
+              <p className="text-sm text-slate-400">{item.desc}</p>
             </div>
           ))}
         </div>

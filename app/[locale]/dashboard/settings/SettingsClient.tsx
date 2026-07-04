@@ -31,7 +31,7 @@ export function SettingsClient({ user, subscription }: SettingsClientProps) {
   return (
     <div className="space-y-8 max-w-2xl">
       {/* Profile */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6">
+      <div className="bg-navy-900 border border-navy-800 rounded-lg p-6">
         <h2 className="text-xl font-semibold mb-4">Profile</h2>
         <div className="space-y-4">
           <Input
@@ -45,20 +45,20 @@ export function SettingsClient({ user, subscription }: SettingsClientProps) {
       </div>
 
       {/* Subscription */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-6">
+      <div className="bg-navy-900 border border-navy-800 rounded-lg p-6">
         <h2 className="text-xl font-semibold mb-4">Subscription</h2>
         {subscription ? (
           <div className="space-y-2 text-sm">
             <p>
-              <span className="text-zinc-400">Plan:</span>{" "}
+              <span className="text-slate-400">Plan:</span>{" "}
               <span className="font-medium">{subscription.tier}</span>
             </p>
             <p>
-              <span className="text-zinc-400">Billing:</span>{" "}
+              <span className="text-slate-400">Billing:</span>{" "}
               {subscription.billingCycle === "ANNUAL" ? "Annual" : "Monthly"}
             </p>
             <p>
-              <span className="text-zinc-400">Status:</span>{" "}
+              <span className="text-slate-400">Status:</span>{" "}
               <span
                 className={
                   subscription.status === "ACTIVE"
@@ -71,7 +71,7 @@ export function SettingsClient({ user, subscription }: SettingsClientProps) {
             </p>
             {subscription.currentPeriodEndsAt && (
               <p>
-                <span className="text-zinc-400">Current period ends:</span>{" "}
+                <span className="text-slate-400">Current period ends:</span>{" "}
                 {new Date(subscription.currentPeriodEndsAt).toLocaleDateString()}
               </p>
             )}
@@ -80,7 +80,7 @@ export function SettingsClient({ user, subscription }: SettingsClientProps) {
             </Button>
           </div>
         ) : (
-          <p className="text-zinc-400 text-sm">No active subscription.</p>
+          <p className="text-slate-400 text-sm">No active subscription.</p>
         )}
       </div>
     </div>

@@ -25,8 +25,8 @@ export default async function MyCoursesPage() {
       <h1 className="text-3xl font-bold mb-6">My Courses</h1>
 
       {enrollments.length === 0 ? (
-        <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-12 text-center">
-          <p className="text-zinc-400 text-lg mb-4">
+        <div className="bg-navy-900 border border-navy-800 rounded-lg p-12 text-center">
+          <p className="text-slate-400 text-lg mb-4">
             You haven&apos;t enrolled in any courses yet.
           </p>
           <Link
@@ -48,11 +48,11 @@ export default async function MyCoursesPage() {
               <Link
                 key={enrollment.id}
                 href={`/dashboard/my-courses/${course.id}`}
-                className="bg-zinc-900 border border-zinc-800 rounded-lg p-5 hover:border-zinc-600 transition-colors flex items-center justify-between"
+                className="bg-navy-900 border border-navy-800 rounded-lg p-5 hover:border-slate-600 transition-colors flex items-center justify-between"
               >
                 <div>
                   <h3 className="font-semibold text-lg">{course.title}</h3>
-                  <p className="text-sm text-zinc-400 mt-1">
+                  <p className="text-sm text-slate-400 mt-1">
                     {course.language} · Level {course.level} · {totalLessons} lessons
                   </p>
                 </div>

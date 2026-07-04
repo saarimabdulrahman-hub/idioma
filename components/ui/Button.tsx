@@ -16,8 +16,8 @@ export function Button({
 
   const variants: Record<string, string> = {
     primary: "bg-red-600 hover:bg-red-700 text-white",
-    secondary: "bg-zinc-700 hover:bg-zinc-600 text-white",
-    ghost: "bg-transparent hover:bg-zinc-800 text-white border border-zinc-600",
+    secondary: "bg-navy-700 hover:bg-slate-600 text-white",
+    ghost: "bg-transparent hover:bg-navy-800 text-white border border-slate-600",
   };
 
   const sizes: Record<string, string> = {

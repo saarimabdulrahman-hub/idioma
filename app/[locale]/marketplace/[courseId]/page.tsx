@@ -48,18 +48,18 @@ export default async function CourseDetailPage({ params }: PageProps) {
       <div className="lg:col-span-2">
         <div className="flex items-center gap-3 mb-3">
           <span className="text-4xl">{FLAGS[course.language] || "📚"}</span>
-          <span className="text-xs font-bold bg-zinc-800 px-2.5 py-1 rounded-lg text-zinc-300">
+          <span className="text-xs font-bold bg-navy-800 px-2.5 py-1 rounded-lg text-slate-300">
             {course.level}
           </span>
         </div>
 
         <h1 className="text-3xl font-extrabold tracking-tight mb-1">{course.title}</h1>
-        <p className="text-zinc-400 mb-8">
+        <p className="text-slate-400 mb-8">
           by {course.instructor.name} · {course._count.enrollments} students
         </p>
 
         <div className="prose prose-invert max-w-none mb-10">
-          <p className="text-zinc-300 leading-relaxed">{course.description}</p>
+          <p className="text-slate-300 leading-relaxed">{course.description}</p>
         </div>
 
         {/* Curriculum */}
@@ -68,22 +68,22 @@ export default async function CourseDetailPage({ params }: PageProps) {
           {course.sections.map((section, i) => (
             <details
               key={section.id}
-              className="group bg-zinc-900/60 border border-zinc-800/50 rounded-2xl overflow-hidden"
+              className="group bg-navy-900/60 border border-navy-800/50 rounded-2xl overflow-hidden"
             >
-              <summary className="px-5 py-4 cursor-pointer hover:bg-zinc-800/30 font-medium flex items-center justify-between">
+              <summary className="px-5 py-4 cursor-pointer hover:bg-navy-800/30 font-medium flex items-center justify-between">
                 <span>
-                  <span className="text-zinc-500 mr-2">0{i + 1}</span>
+                  <span className="text-slate-500 mr-2">0{i + 1}</span>
                   {section.title}
                 </span>
-                <span className="text-xs text-zinc-500 ml-3">
+                <span className="text-xs text-slate-500 ml-3">
                   {section.lessons.length} lessons
                   <Icon name="chevron-right" className="w-3.5 h-3.5 inline ml-1 group-open:rotate-90 transition-transform" />
                 </span>
               </summary>
               <div className="px-5 pb-3 space-y-0.5">
                 {section.lessons.map((lesson, j) => (
-                  <div key={lesson.id} className="flex items-center gap-3 text-sm text-zinc-400 py-1.5 px-3 rounded-lg hover:bg-zinc-800/30">
-                    <span className="text-zinc-600 text-xs w-5">{j + 1}</span>
+                  <div key={lesson.id} className="flex items-center gap-3 text-sm text-slate-400 py-1.5 px-3 rounded-lg hover:bg-navy-800/30">
+                    <span className="text-slate-600 text-xs w-5">{j + 1}</span>
                     {lesson.title}
                   </div>
                 ))}
@@ -95,11 +95,11 @@ export default async function CourseDetailPage({ params }: PageProps) {
 
       {/* Sidebar */}
       <div>
-        <div className="bg-zinc-900/60 backdrop-blur-sm border border-zinc-800/50 rounded-2xl p-6 sticky top-6">
+        <div className="bg-navy-900/60 backdrop-blur-sm border border-navy-800/50 rounded-2xl p-6 sticky top-6">
           <div className="text-5xl font-extrabold tracking-tight mb-1">
             ${(course.price / 100).toFixed(2)}
           </div>
-          <p className="text-xs text-zinc-500 mb-6">One-time payment · Lifetime access</p>
+          <p className="text-xs text-slate-500 mb-6">One-time payment · Lifetime access</p>
 
           {alreadyEnrolled ? (
             <a
@@ -120,8 +120,8 @@ export default async function CourseDetailPage({ params }: PageProps) {
               { icon: "clock" as const, text: `Level ${course.level}` },
               { icon: "check" as const, text: "Lifetime access" },
             ].map(({ icon, text }) => (
-              <div key={text} className="flex items-center gap-2.5 text-zinc-400">
-                <Icon name={icon} className="w-4 h-4 text-zinc-500" />
+              <div key={text} className="flex items-center gap-2.5 text-slate-400">
+                <Icon name={icon} className="w-4 h-4 text-slate-500" />
                 {text}
               </div>
             ))}

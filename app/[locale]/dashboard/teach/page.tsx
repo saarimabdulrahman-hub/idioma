@@ -37,9 +37,9 @@ export default async function TeachOverviewPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         {stats.map((s) => (
-          <div key={s.label} className="bg-zinc-900 border border-zinc-800 rounded-lg p-5">
+          <div key={s.label} className="bg-navy-900 border border-navy-800 rounded-lg p-5">
             <div className="flex items-center justify-between mb-2">
-              <p className="text-zinc-400 text-sm">{s.label}</p>
+              <p className="text-slate-400 text-sm">{s.label}</p>
               <span className="text-xl">{s.icon}</span>
             </div>
             <p className="text-3xl font-bold">{s.value}</p>
@@ -49,8 +49,8 @@ export default async function TeachOverviewPage() {
 
       <h2 className="text-xl font-semibold mb-4">My Courses</h2>
       {courses.length === 0 ? (
-        <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-12 text-center">
-          <p className="text-zinc-400 mb-4">You haven&apos;t created any courses yet.</p>
+        <div className="bg-navy-900 border border-navy-800 rounded-lg p-12 text-center">
+          <p className="text-slate-400 mb-4">You haven&apos;t created any courses yet.</p>
           <Link href="/dashboard/teach/courses/new">
             <Button>Create Your First Course →</Button>
           </Link>
@@ -60,11 +60,11 @@ export default async function TeachOverviewPage() {
           {courses.map((course) => (
             <div
               key={course.id}
-              className="bg-zinc-900 border border-zinc-800 rounded-lg p-5 flex items-center justify-between"
+              className="bg-navy-900 border border-navy-800 rounded-lg p-5 flex items-center justify-between"
             >
               <div>
                 <h3 className="font-semibold">{course.title}</h3>
-                <p className="text-sm text-zinc-400 mt-1">
+                <p className="text-sm text-slate-400 mt-1">
                   {course.language} · Level {course.level} · {course._count.enrollments} students ·{" "}
                   <span className={course.status === "PUBLISHED" ? "text-green-400" : "text-yellow-400"}>
                     {course.status}
