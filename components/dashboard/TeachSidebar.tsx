@@ -27,16 +27,21 @@ const NAV_ITEMS = [
 export function TeachSidebar() {
   const pathname = usePathname();
   const { data: session } = useSession();
+  const locale = pathname.split("/")[1] || "en";
 
-  const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(href + "/");
+  const localize = (href: string) => `/${locale}${href}`;
+
+  const isActive = (href: string) => {
+    const full = localize(href);
+    return pathname === full || pathname.startsWith(full + "/");
+  };
 
   return (
     <aside className="w-64 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 flex flex-col min-h-screen relative overflow-hidden">
       <div className="absolute -top-20 -left-20 w-40 h-40 bg-teal-500/20 rounded-full blur-3xl" />
       <div className="absolute bottom-20 -right-10 w-32 h-32 bg-teal-400/10 rounded-full blur-3xl" />
 
-      <Link href="/" className="relative px-5 py-4 border-b border-white/[0.06] block">
+      <Link href={`/${locale}`} className="relative px-5 py-4 border-b border-white/[0.06] block">
         <Logo />
       </Link>
 
@@ -52,7 +57,7 @@ export function TeachSidebar() {
                 return (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    href={localize(item.href)}
                     className={`group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-all ${
                       active
                         ? "bg-teal-600/20 text-teal-400 border-l-2 border-teal-400"
@@ -75,7 +80,7 @@ export function TeachSidebar() {
       </nav>
 
       <div className="relative px-3 py-3 border-t border-white/[0.06] space-y-1">
-        <Link href="/dashboard"
+        <Link href={`/${locale}/dashboard`}
           className="flex items-center gap-3 px-3 py-2.5 text-sm text-zinc-500 hover:text-zinc-300 hover:bg-white/[0.03] rounded-lg transition-all">
           ← Switch to Student View
         </Link>

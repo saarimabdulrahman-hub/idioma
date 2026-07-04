@@ -27,9 +27,14 @@ const NAV_ITEMS = [
 export function Sidebar() {
   const pathname = usePathname();
   const { data: session } = useSession();
+  const locale = pathname.split("/")[1] || "en";
 
-  const isActive = (href: string) =>
-    pathname === href || (href !== "/dashboard" && pathname.startsWith(href + "/"));
+  const localize = (href: string) => `/${locale}${href}`;
+
+  const isActive = (href: string) => {
+    const full = localize(href);
+    return pathname === full || (href !== "/dashboard" && pathname.startsWith(full + "/"));
+  };
 
   return (
     <aside className="w-64 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 flex flex-col min-h-screen relative overflow-hidden">
@@ -38,7 +43,7 @@ export function Sidebar() {
       <div className="absolute bottom-20 -right-10 w-32 h-32 bg-teal-400/10 rounded-full blur-3xl" />
 
       {/* Logo */}
-      <Link href="/" className="relative px-5 py-4 border-b border-white/[0.06] block">
+      <Link href={`/${locale}`} className="relative px-5 py-4 border-b border-white/[0.06] block">
         <Logo />
       </Link>
 
@@ -55,7 +60,7 @@ export function Sidebar() {
                 return (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    href={localize(item.href)}
                     className={`group flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-all ${
                       active
                         ? "bg-teal-600/20 text-teal-400 border-l-2 border-teal-400"
