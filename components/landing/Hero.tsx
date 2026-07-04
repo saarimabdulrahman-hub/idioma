@@ -1,16 +1,22 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { motion } from "framer-motion";
 
 export function Hero() {
+  const [email, setEmail] = useState("");
   const router = useRouter();
   const t = useTranslations();
   const locale = useLocale();
 
   const handleGetStarted = () => {
-    router.push(`/${locale}/marketplace`);
+    if (email.trim()) {
+      router.push(`/${locale}/signup?email=${encodeURIComponent(email)}`);
+    } else {
+      router.push(`/${locale}/signup`);
+    }
   };
 
   return (
@@ -45,12 +51,24 @@ export function Hero() {
         {t("hero.subtitle")}
       </p>
 
-      <button
-        onClick={handleGetStarted}
-        className="h-14 px-10 bg-red-600 hover:bg-red-500 text-white font-semibold rounded-2xl transition-all text-base hover:shadow-xl hover:shadow-red-600/25 active:scale-[0.98]"
-      >
-        {t("hero.cta")}
-      </button>
+      <div className="flex w-full max-w-lg gap-3">
+        <div className="flex-1 relative">
+          <input
+            type="email"
+            placeholder={t("hero.placeholder")}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && handleGetStarted()}
+            className="w-full h-14 px-5 bg-zinc-900/70 border border-zinc-700/50 rounded-2xl text-white placeholder-zinc-500 focus:outline-none focus:border-red-500/30 focus:ring-4 focus:ring-red-500/10 transition-all text-base"
+          />
+        </div>
+        <button
+          onClick={handleGetStarted}
+          className="h-14 px-8 bg-red-600 hover:bg-red-500 text-white font-semibold rounded-2xl transition-all text-base whitespace-nowrap hover:shadow-xl hover:shadow-red-600/25 active:scale-[0.98]"
+        >
+          {t("hero.cta")}
+        </button>
+      </div>
 
       <div className="flex items-center gap-6 mt-8 text-xs text-zinc-600">
         <span>✓ {t("hero.trust1")}</span>
