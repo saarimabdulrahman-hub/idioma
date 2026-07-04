@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
+import { Inter, Sora, Cinzel } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -8,6 +8,12 @@ const sora = Sora({
   subsets: ["latin"],
   variable: "--font-sora",
   weight: ["700", "800"],
+});
+
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  variable: "--font-cinzel",
+  weight: ["700", "800", "900"],
 });
 
 export const metadata: Metadata = {
@@ -22,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full">
       <body
-        className={`${inter.variable} ${sora.variable} ${inter.className} min-h-full bg-zinc-950 text-white antialiased`}
+        className={`${inter.variable} ${sora.variable} ${cinzel.variable} ${inter.className} min-h-full bg-zinc-950 text-white antialiased`}
       >
         {children}
       </body>

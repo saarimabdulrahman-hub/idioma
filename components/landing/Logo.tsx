@@ -42,7 +42,10 @@ export function Logo({ className = "" }: { className?: string }) {
         </defs>
       </svg>
       {/* Brand name */}
-      <span className="font-extrabold tracking-tight text-white text-2xl sm:text-3xl">
+      <span
+        className="font-extrabold tracking-tight text-white text-2xl sm:text-3xl"
+        style={{ fontFamily: "var(--font-cinzel), serif" }}
+      >
         <span className="text-red-500">Idi</span>
         <span className="text-white">oma</span>
       </span>
