@@ -48,7 +48,7 @@ export function SignupForm() {
     if (result?.error) {
       setError("Account created but sign-in failed.");
     } else {
-      router.push(`/${locale}/signup/plan`);
+      router.push(`/${locale}/dashboard`);
     }
   };
 
@@ -64,7 +64,7 @@ export function SignupForm() {
     >
       <div className="text-center mb-8">
         <Logo className="text-2xl" />
-        <p className="text-zinc-500 text-sm mt-2">{t("signup.subtitle")}</p>
+        <p className="text-zinc-500 text-sm mt-2">Start learning today.</p>
       </div>
 
       {error && (

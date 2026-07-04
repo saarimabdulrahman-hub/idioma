@@ -60,15 +60,6 @@ export function LandingContent() {
     >
       {/* Heading */}
       <div className="text-center mb-14">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.2 }}
-          className="inline-flex items-center gap-2 bg-red-600/10 border border-red-600/20 rounded-full px-4 py-1.5 text-xs font-medium text-red-400 mb-6"
-        >
-          <span className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" />
-          {t("hero.badge")}
-        </motion.div>
 
         <h1
           className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.1] tracking-tight"
@@ -99,7 +90,7 @@ export function LandingContent() {
             New here?
           </p>
           <h2 className="text-2xl font-bold mb-1">{t("signup.title")}</h2>
-          <p className="text-sm text-zinc-400 mb-6">{t("signup.subtitle")}</p>
+          <p className="text-sm text-zinc-400 mb-6">Start learning today.</p>
 
           <div className="space-y-3">
             <input
@@ -119,8 +110,8 @@ export function LandingContent() {
           </div>
 
           <div className="flex items-center gap-5 mt-6 text-xs text-zinc-600">
-            <span>✓ {t("hero.trust1")}</span>
-            <span>✓ {t("hero.trust2")}</span>
+            <span>✓ 1,000+ courses</span>
+            <span>✓ Learn at your pace</span>
           </div>
         </motion.div>
 
@@ -184,10 +175,6 @@ export function LandingContent() {
         </motion.div>
       </div>
 
-      {/* Trust row */}
-      <p className="text-center text-xs text-zinc-600 mt-8">
-        {t("hero.trust3")}
-      </p>
     </motion.div>
   );
 }
