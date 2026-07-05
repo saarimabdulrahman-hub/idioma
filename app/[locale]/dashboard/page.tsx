@@ -3,7 +3,8 @@ import { prisma } from "@/lib/db";
 import { Icon } from "@/components/ui/Icons";
 import Link from "next/link";
 
-export default async function DashboardPage() {
+export default async function DashboardPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   const session = await auth();
   const userId = (session?.user as any)?.id;
 
@@ -62,7 +63,7 @@ export default async function DashboardPage() {
                 <Icon name="search" className="w-5 h-5 text-zinc-400" />
               </div>
               <p className="text-zinc-500 text-sm mb-4">No courses enrolled yet</p>
-              <Link href="/marketplace" className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-500 text-white font-semibold px-5 py-2.5 rounded-xl transition-all text-sm shadow-lg shadow-teal-500/20">
+              <Link href={`/${locale}/marketplace`} className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-500 text-white font-semibold px-5 py-2.5 rounded-xl transition-all text-sm shadow-lg shadow-teal-500/20">
                 Discover Courses <Icon name="arrow-right" className="w-3.5 h-3.5" />
               </Link>
             </div>
