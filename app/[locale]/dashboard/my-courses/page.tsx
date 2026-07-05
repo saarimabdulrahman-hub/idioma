@@ -49,11 +49,6 @@ export default async function MyCoursesPage({ params }: { params: Promise<{ loca
             {completed.length > 0 && ` · ${completed.length} completed`}
           </p>
         </div>
-        <Link href={`/${locale}/marketplace`}
-          className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-500 text-white font-semibold px-5 py-2.5 rounded-xl transition-all text-sm shadow-lg shadow-teal-500/20">
-          <Icon name="search" className="w-3.5 h-3.5" />
-          Browse Courses
-        </Link>
       </div>
 
       {enrollments.length === 0 ? (

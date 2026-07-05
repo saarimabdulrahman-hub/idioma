@@ -14,28 +14,28 @@ export default async function FlashcardsPage() {
     })
     .catch(() => []);
 
+  const totalCards = await prisma.sRSCard.count({ where: { userId } }).catch(() => 0);
+
   return (
-    <div>
-      <div className="flex items-center gap-3 mb-8">
-        <div className="w-10 h-10 bg-amber-500/10 rounded-xl flex items-center justify-center">
-          <Icon name="flashcard" className="w-5 h-5 text-amber-400" />
-        </div>
-        <div>
-          <h1 className="text-3xl font-extrabold tracking-tight">Flashcards</h1>
-          <p className="text-sm text-slate-400">
-            Spaced repetition · {dueCards.length} cards due today
-          </p>
+    <div className="max-w-2xl mx-auto">
+      <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-amber-50 rounded-xl flex items-center justify-center">
+            <Icon name="flashcard" className="w-5 h-5 text-amber-500" />
+          </div>
+          <div>
+            <h1 className="text-3xl font-extrabold text-zinc-900">Flashcards</h1>
+            <p className="text-sm text-zinc-500">
+              {dueCards.length} due today · {totalCards} total cards
+            </p>
+          </div>
         </div>
       </div>
 
       <FlashcardsClient
         cards={dueCards.map((c) => ({
-          id: c.id,
-          front: c.front,
-          back: c.back,
-          intervalDays: c.intervalDays,
-          ease: c.ease,
-          reps: c.reps,
+          id: c.id, front: c.front, back: c.back,
+          intervalDays: c.intervalDays, ease: c.ease, reps: c.reps,
         }))}
       />
     </div>

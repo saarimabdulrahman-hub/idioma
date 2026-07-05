@@ -3,14 +3,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ReviewState, sm2 } from "@/lib/srs";
+import { Icon } from "@/components/ui/Icons";
 
 interface Card {
-  id: string;
-  front: string;
-  back: string;
-  intervalDays: number;
-  ease: number;
-  reps: number;
+  id: string; front: string; back: string;
+  intervalDays: number; ease: number; reps: number;
 }
 
 export function FlashcardsClient({ cards }: { cards: Card[] }) {
@@ -18,17 +15,18 @@ export function FlashcardsClient({ cards }: { cards: Card[] }) {
   const [revealed, setRevealed] = useState(false);
   const [done, setDone] = useState(false);
   const [direction, setDirection] = useState(0);
+  const [results, setResults] = useState<number[]>([]);
 
   if (cards.length === 0) {
     return (
       <div className="max-w-lg mx-auto">
-        <div className="bg-navy-900/60 border border-navy-800/50 rounded-3xl p-16 text-center">
-          <div className="w-20 h-20 bg-green-500/10 rounded-3xl flex items-center justify-center mx-auto mb-4">
+        <div className="bg-white border border-zinc-200 rounded-3xl p-16 text-center shadow-sm">
+          <div className="w-20 h-20 bg-emerald-50 rounded-3xl flex items-center justify-center mx-auto mb-4">
             <span className="text-4xl">🎉</span>
           </div>
-          <h2 className="text-xl font-bold mb-2">All caught up!</h2>
-          <p className="text-slate-400 text-sm">
-            No cards due today. Come back tomorrow or add more words from your courses.
+          <h2 className="text-xl font-bold text-zinc-900 mb-2">All caught up!</h2>
+          <p className="text-zinc-500 text-sm">
+            No flashcards due today. Come back tomorrow or enroll in more courses to build your vocabulary.
           </p>
         </div>
       </div>
@@ -36,21 +34,34 @@ export function FlashcardsClient({ cards }: { cards: Card[] }) {
   }
 
   if (done) {
+    const avgQuality = results.length > 0 ? Math.round((results.reduce((a, b) => a + b, 0) / results.length) * 20) : 0;
     return (
       <div className="max-w-lg mx-auto">
         <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          className="bg-navy-900/60 border border-navy-800/50 rounded-3xl p-16 text-center"
+          className="bg-white border border-zinc-200 rounded-3xl p-10 text-center shadow-sm"
         >
-          <div className="w-20 h-20 bg-green-500/10 rounded-3xl flex items-center justify-center mx-auto mb-4">
+          <div className="w-20 h-20 bg-emerald-50 rounded-3xl flex items-center justify-center mx-auto mb-4">
             <span className="text-4xl">✅</span>
           </div>
-          <h2 className="text-xl font-bold mb-2">Session complete!</h2>
-          <p className="text-slate-400 mb-6">You reviewed {cards.length} cards. Great work.</p>
+          <h2 className="text-2xl font-extrabold text-zinc-900 mb-2">Session Complete!</h2>
+          <p className="text-zinc-500 mb-2">You reviewed {cards.length} cards</p>
+
+          <div className="flex justify-center gap-4 mb-8 mt-4">
+            <div className="text-center">
+              <p className="text-2xl font-extrabold text-zinc-900">{cards.length}</p>
+              <p className="text-xs text-zinc-500">Reviewed</p>
+            </div>
+            <div className="text-center">
+              <p className="text-2xl font-extrabold text-teal-600">{avgQuality}%</p>
+              <p className="text-xs text-zinc-500">Recall</p>
+            </div>
+          </div>
+
           <button
-            onClick={() => { setIndex(0); setRevealed(false); setDone(false); }}
-            className="bg-red-600 hover:bg-red-500 text-white font-semibold px-6 py-2.5 rounded-xl transition-all hover:shadow-lg hover:shadow-red-600/20 text-sm active:scale-[0.98]"
+            onClick={() => { setIndex(0); setRevealed(false); setDone(false); setResults([]); }}
+            className="bg-teal-600 hover:bg-teal-500 text-white font-semibold px-6 py-2.5 rounded-xl transition-all text-sm shadow-lg shadow-teal-500/20 active:scale-[0.98]"
           >
             Review Again
           </button>
@@ -62,12 +73,9 @@ export function FlashcardsClient({ cards }: { cards: Card[] }) {
   const card = cards[index];
 
   const handleRate = async (quality: number) => {
-    const state: ReviewState = {
-      intervalDays: card.intervalDays,
-      ease: card.ease,
-      reps: card.reps,
-    };
+    const state: ReviewState = { intervalDays: card.intervalDays, ease: card.ease, reps: card.reps };
     const updated = sm2(state, quality);
+    setResults((prev) => [...prev, quality]);
 
     await fetch("/api/flashcards/review", {
       method: "POST",
@@ -80,32 +88,29 @@ export function FlashcardsClient({ cards }: { cards: Card[] }) {
     } else {
       setDirection(1);
       setRevealed(false);
-      setTimeout(() => {
-        setIndex(index + 1);
-        setDirection(0);
-      }, 150);
+      setTimeout(() => { setIndex(index + 1); setDirection(0); }, 150);
     }
   };
 
   const ratings = [
-    { label: "Again", quality: 0, color: "bg-red-700 hover:bg-red-600 border-red-700" },
-    { label: "Hard", quality: 2, color: "bg-orange-700 hover:bg-orange-600 border-orange-700" },
-    { label: "Good", quality: 3, color: "bg-emerald-700 hover:bg-emerald-600 border-emerald-700" },
-    { label: "Easy", quality: 5, color: "bg-green-700 hover:bg-green-600 border-green-700" },
+    { label: "Again", quality: 0, desc: "1d", style: "bg-red-50 hover:bg-red-100 text-red-600 border-red-200" },
+    { label: "Hard", quality: 2, desc: "6d", style: "bg-orange-50 hover:bg-orange-100 text-orange-600 border-orange-200" },
+    { label: "Good", quality: 3, desc: `${Math.round(card.intervalDays * card.ease)}d`, style: "bg-teal-50 hover:bg-teal-100 text-teal-600 border-teal-200" },
+    { label: "Easy", quality: 5, desc: `${Math.round(card.intervalDays * card.ease * 1.5)}d`, style: "bg-emerald-50 hover:bg-emerald-100 text-emerald-600 border-emerald-200" },
   ];
 
   return (
     <div className="max-w-lg mx-auto">
-      {/* Progress bar */}
-      <div className="flex items-center gap-3 mb-10">
-        <div className="flex-1 h-1.5 bg-navy-800 rounded-full overflow-hidden">
+      {/* Progress + stats */}
+      <div className="flex items-center gap-3 mb-8">
+        <div className="flex-1 h-2 bg-zinc-200 rounded-full overflow-hidden">
           <motion.div
-            className="h-full bg-red-500 rounded-full"
+            className="h-full bg-teal-500 rounded-full"
             initial={{ width: `${(index / cards.length) * 100}%` }}
             animate={{ width: `${((index + 1) / cards.length) * 100}%` }}
           />
         </div>
-        <span className="text-xs text-slate-500 font-medium tabular-nums">
+        <span className="text-xs text-zinc-500 font-semibold tabular-nums">
           {index + 1}/{cards.length}
         </span>
       </div>
@@ -122,9 +127,7 @@ export function FlashcardsClient({ cards }: { cards: Card[] }) {
         >
           <div
             onClick={() => !revealed && setRevealed(true)}
-            className={`relative cursor-pointer select-none ${
-              revealed ? "" : "hover:scale-[1.02]"
-            } transition-transform`}
+            className={`relative cursor-pointer select-none ${revealed ? "" : "hover:scale-[1.02]"} transition-transform`}
             style={{ perspective: "1000px" }}
           >
             <motion.div
@@ -135,26 +138,27 @@ export function FlashcardsClient({ cards }: { cards: Card[] }) {
             >
               {/* Front */}
               <div
-                className={`bg-gradient-to-br from-navy-900 to-navy-900/90 border border-navy-800/50 rounded-3xl p-16 text-center ${
-                  revealed ? "invisible" : ""
-                }`}
+                className={`bg-white border border-zinc-200 rounded-3xl p-16 text-center shadow-sm ${revealed ? "invisible" : ""}`}
                 style={{ backfaceVisibility: "hidden" }}
               >
-                <p className="text-xs text-slate-600 font-medium uppercase tracking-widest mb-6">
+                <p className="text-xs text-zinc-400 font-medium uppercase tracking-widest mb-6">
                   Tap to reveal
                 </p>
-                <p className="text-5xl font-extrabold tracking-tight">{card.front}</p>
+                <p className="text-5xl font-extrabold text-zinc-900 tracking-tight">{card.front}</p>
+                <p className="text-xs text-zinc-400 mt-4">
+                  Reps: {card.reps} · Interval: {card.intervalDays}d
+                </p>
               </div>
 
               {/* Back */}
               <div
-                className="absolute inset-0 bg-gradient-to-br from-navy-900 to-navy-800/90 border border-navy-700/50 rounded-3xl p-16 text-center"
+                className="absolute inset-0 bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-200 rounded-3xl p-16 text-center"
                 style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
               >
-                <p className="text-xs text-slate-600 font-medium uppercase tracking-widest mb-6">
+                <p className="text-xs text-teal-600 font-medium uppercase tracking-widest mb-6">
                   Answer
                 </p>
-                <p className="text-4xl font-extrabold text-green-400 tracking-tight">
+                <p className="text-4xl font-extrabold text-teal-700 tracking-tight">
                   {card.back}
                 </p>
               </div>
@@ -170,13 +174,14 @@ export function FlashcardsClient({ cards }: { cards: Card[] }) {
           animate={{ opacity: 1, y: 0 }}
           className="grid grid-cols-4 gap-2"
         >
-          {ratings.map(({ label, quality, color }) => (
+          {ratings.map(({ label, quality, desc, style }) => (
             <button
               key={label}
               onClick={() => handleRate(quality)}
-              className={`${color} text-white font-semibold py-3 rounded-xl transition-all text-xs border active:scale-95`}
+              className={`${style} font-semibold py-3 rounded-2xl transition-all text-xs border active:scale-95`}
             >
-              {label}
+              <div>{label}</div>
+              <div className="text-[10px] opacity-60 mt-0.5">{desc}</div>
             </button>
           ))}
         </motion.div>
