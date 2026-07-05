@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useParams } from "next/navigation";
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icons";
 
@@ -15,6 +16,8 @@ interface Section { id: string; title: string; lessons: Lesson[] }
 interface Course { id: string; title: string; sections: Section[] }
 
 export function LessonViewer({ course, firstLessonId }: { course: Course; firstLessonId: string | undefined }) {
+  const params = useParams();
+  const locale = (params?.locale as string) || "en";
   const [activeLessonId, setActiveLessonId] = useState<string | null>(firstLessonId || null);
   const [completedLessons, setCompletedLessons] = useState<Set<string>>(new Set());
   const activeLesson = course.sections.flatMap((s) => s.lessons).find((l) => l.id === activeLessonId);
@@ -53,7 +56,7 @@ export function LessonViewer({ course, firstLessonId }: { course: Course; firstL
     <div className="flex gap-6">
       {/* Sidebar */}
       <aside className="w-72 shrink-0">
-        <Link href="/dashboard/my-courses" className="text-sm text-slate-500 hover:text-slate-300 mb-4 inline-flex items-center gap-1 transition-colors">
+        <Link href={`/${locale}/dashboard/my-courses`} className="text-sm text-slate-500 hover:text-slate-300 mb-4 inline-flex items-center gap-1 transition-colors">
           <Icon name="chevron-right" className="w-3 h-3 rotate-180" /> Back to My Courses
         </Link>
         <h2 className="font-bold text-lg mb-4">{course.title}</h2>

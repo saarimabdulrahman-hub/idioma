@@ -2,7 +2,8 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import Link from "next/link";
 
-export default async function MyCoursesPage() {
+export default async function MyCoursesPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   const session = await auth();
   const userId = (session?.user as any).id;
 
@@ -30,7 +31,7 @@ export default async function MyCoursesPage() {
             You haven&apos;t enrolled in any courses yet.
           </p>
           <Link
-            href="/marketplace"
+            href={`/${locale}/marketplace`}
             className="inline-block bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded transition-colors"
           >
             Browse Courses →

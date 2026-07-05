@@ -93,7 +93,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
               </div>
               <p className="text-3xl font-extrabold text-amber-600">{dueCards}</p>
               <p className="text-sm text-zinc-500 mt-1 mb-5">flashcards due today</p>
-              <Link href="/dashboard/flashcards" className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-white font-semibold px-5 py-2.5 rounded-xl transition-all text-sm shadow-lg shadow-amber-500/20">
+              <Link href={`/${locale}/dashboard/flashcards`} className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-white font-semibold px-5 py-2.5 rounded-xl transition-all text-sm shadow-lg shadow-amber-500/20">
                 Start Review <Icon name="arrow-right" className="w-3.5 h-3.5" />
               </Link>
             </div>
