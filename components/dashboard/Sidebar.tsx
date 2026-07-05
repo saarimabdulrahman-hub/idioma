@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import { Icon } from "@/components/ui/Icons";
 import { Logo } from "@/components/landing/Logo";
-import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
 
 const NAV_ITEMS = [
   {
@@ -83,11 +82,8 @@ export function Sidebar() {
         ))}
       </nav>
 
-      {/* Theme + User section */}
-      <div className="relative px-3 py-3 border-t border-white/[0.06] space-y-2">
-        <div className="flex justify-center">
-          <ThemeSwitcher />
-        </div>
+      {/* User section */}
+      <div className="relative px-3 py-3 border-t border-white/[0.06]">
         <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/[0.04]">
           <div className="w-8 h-8 rounded-full bg-gradient-to-br from-teal-500 to-teal-700 flex items-center justify-center text-white text-xs font-bold shrink-0">
             {(session?.user?.name || "U")[0].toUpperCase()}

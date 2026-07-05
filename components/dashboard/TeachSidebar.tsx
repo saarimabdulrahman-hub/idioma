@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import { Icon } from "@/components/ui/Icons";
 import { Logo } from "@/components/landing/Logo";
-import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
 
 const NAV_ITEMS = [
   {
@@ -80,10 +79,7 @@ export function TeachSidebar() {
         ))}
       </nav>
 
-      <div className="relative px-3 py-3 border-t border-white/[0.06] space-y-2">
-        <div className="flex justify-center">
-          <ThemeSwitcher />
-        </div>
+      <div className="relative px-3 py-3 border-t border-white/[0.06] space-y-1">
         <Link href={`/${locale}/dashboard`}
           className="flex items-center gap-3 px-3 py-2.5 text-sm text-zinc-500 hover:text-zinc-300 hover:bg-white/[0.03] rounded-lg transition-all">
           ← Switch to Student View
