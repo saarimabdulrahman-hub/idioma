@@ -99,8 +99,8 @@ export default function MarketplacePage() {
             onClick={() => setLanguage(l === language ? "" : l)}
             className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
               language === l
-                ? "bg-red-600 text-white shadow-sm"
-                : "bg-navy-900/80 border border-navy-800 text-slate-400 hover:text-white hover:border-navy-700"
+                ? "bg-teal-600 text-white shadow-lg shadow-teal-500/20"
+                : "bg-white border border-zinc-200 text-zinc-600 hover:text-zinc-900 hover:border-zinc-300 hover:shadow-sm"
             }`}
           >
             {FLAGS[l]} {l}

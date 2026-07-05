@@ -104,7 +104,7 @@ export function LandingContent() {
                 onClick={() => setLanguage(l === language ? "" : l)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   language === l
-                    ? "bg-teal-600 text-white shadow-sm"
+                    ? "bg-teal-600 text-white shadow-lg shadow-teal-500/20"
                     : "bg-white/10 backdrop-blur-sm text-slate-300 hover:bg-white/20"
                 }`}
               >
