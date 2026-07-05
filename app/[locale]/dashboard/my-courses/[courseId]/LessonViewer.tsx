@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icons";
 
@@ -16,7 +16,38 @@ interface Course { id: string; title: string; sections: Section[] }
 
 export function LessonViewer({ course, firstLessonId }: { course: Course; firstLessonId: string | undefined }) {
   const [activeLessonId, setActiveLessonId] = useState<string | null>(firstLessonId || null);
+  const [completedLessons, setCompletedLessons] = useState<Set<string>>(new Set());
   const activeLesson = course.sections.flatMap((s) => s.lessons).find((l) => l.id === activeLessonId);
+
+  // Load progress
+  useEffect(() => {
+    fetch(`/api/progress?courseId=${course.id}`)
+      .then((r) => r.json())
+      .then((data) => {
+        const completed = new Set<string>(data.progress?.filter((p: any) => p.completed).map((p: any) => p.lessonId) || []);
+        setCompletedLessons(completed);
+      })
+      .catch(() => {});
+  }, [course.id]);
+
+  const isCompleted = activeLessonId ? completedLessons.has(activeLessonId) : false;
+
+  const toggleComplete = async () => {
+    if (!activeLessonId) return;
+    const res = await fetch("/api/progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lessonId: activeLessonId, courseId: course.id }),
+    });
+    const data = await res.json();
+    if (data.progress) {
+      setCompletedLessons((prev) => {
+        const next = new Set(prev);
+        data.progress.completed ? next.add(activeLessonId) : next.delete(activeLessonId);
+        return next;
+      });
+    }
+  };
 
   return (
     <div className="flex gap-6">
@@ -74,6 +105,21 @@ export function LessonViewer({ course, firstLessonId }: { course: Course; firstL
                 })}
               </div>
             )}
+
+            {/* Mark Complete */}
+            <div className="mb-8 pt-6 border-t border-navy-800">
+              <button
+                onClick={toggleComplete}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all ${
+                  isCompleted
+                    ? "bg-emerald-600/20 text-emerald-400 border border-emerald-600/30"
+                    : "bg-teal-600 hover:bg-teal-500 text-white"
+                }`}
+              >
+                <Icon name="check" className="w-4 h-4" />
+                {isCompleted ? "✓ Completed" : "Mark as Complete"}
+              </button>
+            </div>
 
             {/* Vocab */}
             {activeLesson.vocab.length > 0 && (

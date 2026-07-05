@@ -124,8 +124,8 @@ export function LoginForm() {
             {t("login.remember")}
           </label>
           <a
-            href="#"
-            className="text-slate-400 hover:text-red-400 transition-colors font-medium"
+            href={`/${locale}/forgot-password`}
+            className="text-slate-400 hover:text-teal-400 transition-colors font-medium"
           >
             {t("login.forgot")}
           </a>

@@ -78,7 +78,17 @@ export default function EditCoursePage() {
     await fetch(`/api/instructor/courses/${courseId}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, language, level, description, price: Math.round(price * 100), status }),
+      body: JSON.stringify({
+        title, language, level, description,
+        price: Math.round(price * 100), status,
+        sections: sections.map((s: any) => ({
+          title: s.title,
+          lessons: s.lessons.map((l: any) => ({
+            title: l.title, content: l.content, videoUrl: l.videoUrl,
+            vocab: l.vocab || [], exercises: l.exercises || [],
+          })),
+        })),
+      }),
     });
     setSaving(false);
   };
