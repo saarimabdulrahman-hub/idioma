@@ -114,8 +114,8 @@ export function LandingContent() {
         </div>
       </section>
 
-      {/* Course grid section */}
-      <section className="bg-white pb-20">
+      {/* Course grid section — subtle gray bg so white cards pop */}
+      <section className="bg-slate-50 pb-20">
         <div className="max-w-6xl mx-auto px-4 pt-12">
           {/* Filters row */}
           <div className="flex items-center gap-4 mb-8">
@@ -163,10 +163,16 @@ export function LandingContent() {
                 >
                   <a
                     href={`/${locale}/marketplace/${course.id}`}
-                    className="group block bg-white rounded-2xl border border-zinc-200 overflow-hidden hover:shadow-lg hover:shadow-zinc-200/50 hover:-translate-y-1 transition-all duration-200"
+                    className="group block bg-white rounded-2xl border border-zinc-200/80 overflow-hidden hover:shadow-xl hover:shadow-zinc-200/70 hover:-translate-y-1 transition-all duration-200 shadow-sm"
                   >
-                    {/* Thumbnail */}
-                    <div className="h-40 bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center relative">
+                    {/* Thumbnail — colored gradient per language */}
+                    <div className={`h-40 flex items-center justify-center relative ${
+                      course.language === "German" ? "bg-gradient-to-br from-amber-600 to-orange-700" :
+                      course.language === "French" ? "bg-gradient-to-br from-indigo-600 to-blue-700" :
+                      course.language === "Spanish" ? "bg-gradient-to-br from-red-500 to-rose-600" :
+                      course.language === "Japanese" ? "bg-gradient-to-br from-rose-500 to-pink-600" :
+                      "bg-gradient-to-br from-slate-600 to-slate-700"
+                    }`}>
                       <span className="text-5xl opacity-30">{FLAGS[course.language] || "📚"}</span>
                       <span className="absolute top-3 left-3 bg-black/40 backdrop-blur-sm text-xs font-bold px-2.5 py-1 rounded-lg text-white">
                         {course.level}
