@@ -15,6 +15,7 @@ const COURSES = [
     course: {
       title: "German A1 Complete: From Zero to Conversational",
       language: "German", level: "A1", price: 4999,
+      videoUrl: "https://www.youtube.com/embed/6Ka_3Rq8JZ4",
       description: "Start your German journey here. Learn essential vocabulary, master basic grammar, and build confidence in everyday conversations. Perfect for absolute beginners. By the end of this course, you'll be able to introduce yourself, order at restaurants, ask for directions, and hold simple conversations.",
       sections: [
         {
@@ -39,6 +40,7 @@ const COURSES = [
     course: {
       title: "German A2: Expanding Your Horizons",
       language: "German", level: "A2", price: 5499,
+      videoUrl: "https://www.youtube.com/embed/RuGmc662HDg",
       description: "Build on your A1 foundation. Learn to handle routine situations, describe your background, express preferences, and understand common phrases about shopping, work, and family. Master 300+ new vocabulary words and essential grammar for daily life.",
       sections: [
         {
@@ -56,6 +58,7 @@ const COURSES = [
     course: {
       title: "French A1: Parlons Français!",
       language: "French", level: "A1", price: 4499,
+      videoUrl: "https://www.youtube.com/embed/ujDtm0hZyII",
       description: "Begin your French journey! Learn essential vocabulary, master pronunciation, and build confidence in everyday conversations. From bonjour to ordering croissants, you'll be speaking French from day one.",
       sections: [
         {
@@ -73,6 +76,7 @@ const COURSES = [
     course: {
       title: "Spanish A1: ¡Vamos a Aprender!",
       language: "Spanish", level: "A1", price: 4499,
+      videoUrl: "https://www.youtube.com/embed/UqkJj9lNQ78",
       description: "Learn Spanish from a native Madrileña! Master greetings, numbers, basic grammar, and everyday vocabulary. By the end, you'll handle basic conversations with confidence. ¡Olé!",
       sections: [
         {
@@ -90,6 +94,7 @@ const COURSES = [
     course: {
       title: "Japanese N5: はじめての日本語",
       language: "Japanese", level: "A1", price: 5999,
+      videoUrl: "https://www.youtube.com/embed/6p9IlOPxluM",
       description: "Start learning Japanese! Master hiragana, katakana, basic kanji, and essential phrases. Learn proper pronunciation and understand Japanese culture along the way. Perfect for JLPT N5 preparation.",
       sections: [
         {
@@ -153,6 +158,7 @@ async function main() {
               id: `${course.id}-section-${si}-lesson-${li}`,
               title: lesson.title,
               content: lesson.content,
+              videoUrl: si === 0 && li === 0 ? data.course.videoUrl : null,
               order: li,
               vocab: {
                 create: lesson.vocab.map(([word, translation]) => ({ id: `${course.id}-s${si}-l${li}-v-${word}`, word, translation })),
