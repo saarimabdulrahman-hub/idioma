@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Icon } from "@/components/ui/Icons";
@@ -27,6 +28,8 @@ const LANGUAGES = ["German", "French", "Spanish", "Japanese", "Italian"];
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 
 export default function MarketplacePage() {
+  const params = useParams();
+  const locale = (params?.locale as string) || "en";
   const [courses, setCourses] = useState<CourseCard[]>([]);
   const [search, setSearch] = useState("");
   const [language, setLanguage] = useState("");
@@ -135,7 +138,7 @@ export default function MarketplacePage() {
               animate={{ opacity: 1, y: 0 }}
             >
               <Link
-                href={`/marketplace/${course.id}`}
+                href={`/${locale}/marketplace/${course.id}`}
                 className="group block bg-navy-900/60 border border-navy-800/50 rounded-2xl overflow-hidden hover:border-navy-700 hover:bg-navy-900/80 transition-all"
               >
                 {/* Thumbnail */}
