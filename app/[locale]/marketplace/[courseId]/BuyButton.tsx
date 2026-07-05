@@ -12,21 +12,36 @@ export function BuyButton({
 }) {
   const [loading, setLoading] = useState(false);
 
+  const [error, setError] = useState("");
+
   const handleBuy = async () => {
     setLoading(true);
-    const res = await fetch("/api/stripe/course-checkout", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ courseId }),
-    });
-    const data = await res.json();
-    if (data.url) {
-      window.location.href = data.url;
+    setError("");
+    try {
+      const res = await fetch("/api/stripe/course-checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ courseId }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data.url) {
+        window.location.href = data.url;
+      } else {
+        setError(data.error || "Payment is not configured yet. Stripe keys needed.");
+      }
+    } catch {
+      setError("Something went wrong. Please try again.");
     }
+    setLoading(false);
   };
 
   return (
     <>
+      {error && (
+        <div className="bg-amber-50 border border-amber-200 text-amber-700 rounded-xl px-4 py-2 text-xs mb-3">
+          {error}
+        </div>
+      )}
       {userId ? (
         <Button className="w-full" size="lg" onClick={handleBuy} disabled={loading}>
           {loading ? "Redirecting..." : "Buy Now"}
