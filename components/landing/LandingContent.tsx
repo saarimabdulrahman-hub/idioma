@@ -170,11 +170,6 @@ export function LandingContent() {
                     <div className="h-40">
                       <CourseThumbnail language={course.language} />
                     </div>
-                      <span className="text-5xl opacity-30">{FLAGS[course.language] || "📚"}</span>
-                      <span className="absolute top-3 left-3 bg-black/40 backdrop-blur-sm text-xs font-bold px-2.5 py-1 rounded-lg text-white">
-                        {course.level}
-                      </span>
-                    </div>
 
                     <div className="p-4">
                       <h3 className="font-bold text-sm text-zinc-900 group-hover:text-teal-600 transition-colors line-clamp-2 leading-snug">
