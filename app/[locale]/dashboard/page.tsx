@@ -9,11 +9,46 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
   const session = await auth();
   const userId = (session?.user as any)?.id;
 
-  const [enrollments, dueCards, totalCompleted] = await Promise.all([
+  const [enrollments, dueCards, totalCompleted, quizAttempts, recentProgress] = await Promise.all([
     prisma.enrollment.count({ where: { userId } }).catch(() => 0),
     prisma.sRSCard.count({ where: { userId, dueDate: { lte: new Date() } } }).catch(() => 0),
     prisma.lessonProgress.count({ where: { userId, completed: true } }).catch(() => 0),
+    prisma.quizAttempt.findMany({ where: { userId }, orderBy: { createdAt: "desc" }, take: 10 }).catch(() => []),
+    prisma.lessonProgress.findMany({
+      where: { userId, completed: true },
+      orderBy: { completedAt: "desc" },
+      select: { completedAt: true },
+    }).catch(() => []),
   ]);
+
+  // Calculate accuracy from quiz attempts
+  const totalQuizQuestions = quizAttempts.reduce((s, q) => s + q.total, 0);
+  const totalCorrect = quizAttempts.reduce((s, q) => s + q.score, 0);
+  const accuracy = totalQuizQuestions > 0 ? Math.round((totalCorrect / totalQuizQuestions) * 100) : 0;
+
+  // Calculate streak from consecutive days with completed lessons
+  let streak = 0;
+  if (recentProgress.length > 0) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let checkDate = new Date(today);
+    const activeDays = new Set(
+      recentProgress.map((p) => {
+        const d = new Date(p.completedAt!);
+        d.setHours(0, 0, 0, 0);
+        return d.getTime();
+      })
+    );
+    while (activeDays.has(checkDate.getTime())) {
+      streak++;
+      checkDate = new Date(checkDate.getTime() - 86400000);
+    }
+  }
+
+  // Weekly minutes (lessons completed this week * 5 min each)
+  const oneWeekAgo = new Date(Date.now() - 7 * 86400000);
+  const weeklyLessons = recentProgress.filter((p) => p.completedAt && new Date(p.completedAt) > oneWeekAgo).length;
+  const weeklyMinutes = weeklyLessons * 5;
 
   const enrollmentsData = await prisma.enrollment.findMany({
     where: { userId },
@@ -101,7 +136,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
           { label: "Enrolled Courses", value: enrollments, icon: "book" as const, gradient: "from-blue-500 to-blue-600", bg: "bg-blue-50", text: "text-blue-700", ring: "ring-blue-100", change: enrollments > 0 ? `+${enrollments}` : null },
           { label: "Due Today", value: dueCards, icon: "flashcard" as const, gradient: "from-amber-500 to-amber-600", bg: "bg-amber-50", text: "text-amber-700", ring: "ring-amber-100", change: dueCards > 0 ? `${dueCards} cards` : "Clear!" },
           { label: "Completed", value: totalCompleted, icon: "check" as const, gradient: "from-emerald-500 to-emerald-600", bg: "bg-emerald-50", text: "text-emerald-700", ring: "ring-emerald-100", change: totalCompleted > 0 ? `+${totalCompleted}` : null },
-          { label: "Accuracy", value: "—", icon: "star" as const, gradient: "from-teal-500 to-teal-600", bg: "bg-teal-50", text: "text-teal-700", ring: "ring-teal-100", change: "No data" },
+          { label: "Accuracy", value: accuracy > 0 ? `${accuracy}%` : "—", icon: "star" as const, gradient: "from-teal-500 to-teal-600", bg: "bg-teal-50", text: "text-teal-700", ring: "ring-teal-100", change: accuracy > 0 ? `${totalQuizQuestions} Qs` : "No quizzes" },
         ].map((k) => (
           <div key={k.label}
             className="group relative overflow-hidden bg-white rounded-2xl border border-zinc-100 shadow-sm p-5 hover:shadow-lg hover:-translate-y-0.5 hover:ring-2 hover:ring-teal-100 transition-all cursor-default">
