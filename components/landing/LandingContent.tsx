@@ -52,8 +52,8 @@ export function LandingContent() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero — Udemy style */}
-      <section className="relative bg-gradient-to-b from-slate-900 via-slate-800 to-[#f5f5f7] pt-16 pb-24">
+      {/* Hero — dark section */}
+      <section className="relative bg-slate-900 pt-16 pb-6">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -right-40 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl" />
           <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-teal-400/5 rounded-full blur-3xl" />
@@ -115,8 +115,8 @@ export function LandingContent() {
       </section>
 
       {/* Course grid section */}
-      <section className="bg-[#f5f5f7] pb-20 -mt-10">
-        <div className="max-w-6xl mx-auto px-4">
+      <section className="bg-white pb-20">
+        <div className="max-w-6xl mx-auto px-4 pt-12">
           {/* Filters row */}
           <div className="flex items-center gap-4 mb-8">
             <h2 className="text-2xl font-extrabold text-zinc-900">
@@ -163,10 +163,10 @@ export function LandingContent() {
                 >
                   <a
                     href={`/${locale}/marketplace/${course.id}`}
-                    className="group block bg-white rounded-2xl border border-zinc-100 overflow-hidden hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+                    className="group block bg-white rounded-2xl border border-zinc-200 overflow-hidden hover:shadow-lg hover:shadow-zinc-200/50 hover:-translate-y-1 transition-all duration-200"
                   >
                     {/* Thumbnail */}
-                    <div className="h-40 bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center relative">
+                    <div className="h-40 bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center relative">
                       <span className="text-5xl opacity-30">{FLAGS[course.language] || "📚"}</span>
                       <span className="absolute top-3 left-3 bg-black/40 backdrop-blur-sm text-xs font-bold px-2.5 py-1 rounded-lg text-white">
                         {course.level}
