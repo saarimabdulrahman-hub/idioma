@@ -19,10 +19,13 @@ model User {
 
   accounts     Account[]
   sessions     Session[]
-  courses      Course[]
-  enrollments  Enrollment[]
-  srsCards     SRSCard[]
-  subscription Subscription?
+  courses         Course[]
+  enrollments     Enrollment[]
+  srsCards        SRSCard[]
+  subscription    Subscription?
+  resetTokens     PasswordResetToken[]
+  lessonProgress  LessonProgress[]
+  quizAttempts    QuizAttempt[]
 
   @@map("users")
 }
@@ -89,10 +92,12 @@ model Course {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  instructor  User         @relation(fields: [instructorId], references: [id], onDelete: Cascade)
-  sections    Section[]
-  enrollments Enrollment[]
-  reviews     Review[]
+  instructor      User             @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+  sections        Section[]
+  enrollments     Enrollment[]
+  reviews         Review[]
+  lessonProgress  LessonProgress[]
+  quizAttempts    QuizAttempt[]
 
   @@map("courses")
 }
@@ -118,9 +123,10 @@ model Lesson {
   videoUrl    String?
   order       Int
 
-  section   Section         @relation(fields: [sectionId], references: [id], onDelete: Cascade)
-  vocab     LessonVocab[]
-  exercises LessonExercise[]
+  section         Section          @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  vocab           LessonVocab[]
+  exercises       LessonExercise[]
+  lessonProgress  LessonProgress[]
 
   @@map("lessons")
 }
@@ -189,4 +195,48 @@ model Review {
   course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
   @@map("reviews")
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("password_reset_tokens")
+}
+
+model LessonProgress {
+  id        String   @id @default(cuid())
+  userId    String
+  lessonId  String
+  courseId  String
+  completed Boolean  @default(false)
+  completedAt DateTime?
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@map("lesson_progress")
+}
+
+model QuizAttempt {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String
+  score     Int
+  total     Int
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@map("quiz_attempts")
 }
