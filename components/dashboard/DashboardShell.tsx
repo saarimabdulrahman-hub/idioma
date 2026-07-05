@@ -32,7 +32,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             </button>
             <span className="font-bold text-zinc-900 text-lg">Idioma</span>
           </div>
-          <main className="bg-[#f5f5f7] p-4 lg:p-8 min-h-[calc(100vh-56px)] overflow-auto">{children}</main>
+          <main className="p-4 lg:p-8 min-h-[calc(100vh-56px)] overflow-auto" style={{ background: "var(--bg)" }}>{children}</main>
         </div>
       </div>
     </SessionProvider>
