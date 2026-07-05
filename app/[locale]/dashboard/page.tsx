@@ -72,9 +72,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
     })
   );
 
-  const quizAttempts = await prisma.quizAttempt.findMany({
-    where: { userId }, orderBy: { createdAt: "desc" }, take: 5,
-  }).catch(() => []);
+  const recentQuizDisplay = quizAttempts.slice(0, 5);
 
   const FLAGS: Record<string, string> = { German: "🇩🇪", French: "🇫🇷", Spanish: "🇪🇸", Japanese: "🇯🇵", Italian: "🇮🇹" };
 
@@ -243,7 +241,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
           {/* Recent Quiz Activity */}
           <div className="bg-white rounded-2xl border border-zinc-100 shadow-sm p-5">
             <h4 className="text-sm font-semibold text-zinc-700 mb-3">Recent Quiz Activity</h4>
-            {quizAttempts.length === 0 ? (
+            {recentQuizDisplay.length === 0 ? (
               <div className="text-center py-4">
                 <p className="text-xs text-zinc-500">No quiz attempts yet</p>
                 <Link href={`/${locale}/dashboard/quiz`} className="text-xs font-medium text-teal-600 hover:text-teal-500 mt-1 inline-block">
@@ -252,7 +250,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
               </div>
             ) : (
               <div className="space-y-2">
-                {quizAttempts.map((q: any) => (
+                {recentQuizDisplay.map((q: any) => (
                   <div key={q.id} className="flex items-center justify-between py-2 border-b border-zinc-100 last:border-0">
                     <div>
                       <p className="text-xs text-zinc-500">{new Date(q.createdAt).toLocaleDateString()}</p>
