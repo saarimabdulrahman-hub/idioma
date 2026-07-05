@@ -107,6 +107,39 @@ const COURSES = [
       ],
     },
   },
+  {
+    instructor: { name: "Marco Rossi", email: "marco@idioma.dev", bio: "Italian language professor from Rome. 15 years teaching experience." },
+    course: {
+      title: "Italian A1: Buongiorno Italia!",
+      language: "Italian", level: "A1", price: 4499,
+      videoUrl: "https://www.youtube.com/embed/iZwfA8wCnmQ",
+      description: "Learn Italian from a native Roman! Master greetings, numbers, basic grammar, and everyday vocabulary. By the end, you'll order coffee like a local and navigate Italian cities with confidence.",
+      sections: [
+        { title: "Benvenuti!", lessons: [
+          { title: "Ciao! First Words", content: "Ciao (Hello/Bye), Buongiorno (Good morning), Buonasera (Good evening), Arrivederci (Goodbye), Grazie (Thank you), Prego (You're welcome).", vocab: [["Ciao", "Hello/Bye"], ["Buongiorno", "Good morning"], ["Grazie", "Thank you"], ["Prego", "You're welcome"]], exercises: [{ prompt: "How do you say 'Good morning' in Italian?", answer: "Buongiorno" }] },
+          { title: "Mi chiamo...", content: "Introduce yourself: Mi chiamo [name], Sono di [country], Piacere (Nice to meet you). The verb 'essere' (to be): io sono, tu sei, lui/lei è.", vocab: [["Mi chiamo", "My name is"], ["Sono di", "I am from"], ["Piacere", "Nice to meet you"]], exercises: [{ prompt: "Say 'My name is Marco' in Italian.", answer: "Mi chiamo Marco." }] },
+        ]},
+      ],
+    },
+  },
+  {
+    instructor: { name: "Maria Schmidt", email: "maria@idioma.dev", bio: "Native German speaker with 10+ years of teaching experience." },
+    course: {
+      title: "German B1: Intermediate Mastery",
+      language: "German", level: "B1", price: 5999,
+      videoUrl: "https://www.youtube.com/embed/xfT5K2nxQ1o",
+      description: "Take your German to the next level. Master complex grammar, build a rich vocabulary, and gain confidence for real conversations. Ideal for Goethe-Zertifikat B1 preparation. Covers Perfekt vs Präteritum, subordinate clauses, modal verbs, and more.",
+      sections: [
+        { title: "Past Tenses", lessons: [
+          { title: "Perfekt vs Präteritum", content: "German has two main past tenses. Perfekt (spoken): Ich habe gegessen (I ate). Präteritum (written/formal): Ich aß. Most verbs use 'haben' as auxiliary, but movement/change verbs use 'sein'.", vocab: [["gegessen", "eaten"], ["gefahren", "driven/gone"], ["geschlafen", "slept"], ["geblieben", "stayed"]], exercises: [{ prompt: "Form the Perfekt: 'Ich ___ nach Berlin ___' (fahren)", answer: "Ich bin nach Berlin gefahren." }] },
+          { title: "Modal Verbs in Past", content: "Modal verbs in Perfekt use double infinitive: Ich habe gehen müssen (I had to go). The modal stays in infinitive form at the end.", vocab: [["müssen", "must/have to"], ["können", "can"], ["dürfen", "may/allowed to"], ["wollen", "want to"]], exercises: [{ prompt: "Translate: 'I had to work yesterday'", answer: "Ich habe gestern arbeiten müssen." }] },
+        ]},
+        { title: "Complex Sentences", lessons: [
+          { title: "weil, dass, obwohl", content: "Subordinate clauses push the conjugated verb to the END. Weil: Ich bin müde, weil ich wenig geschlafen habe. Dass: Ich weiß, dass du recht hast. Obwohl: Obwohl es regnet, gehe ich spazieren.", vocab: [["weil", "because"], ["dass", "that"], ["obwohl", "although"], ["während", "while/during"]], exercises: [{ prompt: "Combine: 'I am happy. The sun is shining.' using 'weil'", answer: "Ich bin glücklich, weil die Sonne scheint." }] },
+        ]},
+      ],
+    },
+  },
 ];
 
 async function main() {

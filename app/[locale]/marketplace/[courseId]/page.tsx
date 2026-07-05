@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/ui/Icons";
 import { BuyButton } from "./BuyButton";
+import { ReviewsSection } from "@/components/course/ReviewsSection";
 
 interface PageProps {
   params: Promise<{ courseId: string }>;
@@ -91,6 +92,9 @@ export default async function CourseDetailPage({ params }: PageProps) {
             </details>
           ))}
         </div>
+
+        {/* Reviews */}
+        <ReviewsSection courseId={courseId} />
       </div>
 
       {/* Sidebar */}

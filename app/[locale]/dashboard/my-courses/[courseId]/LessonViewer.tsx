@@ -33,6 +33,10 @@ export function LessonViewer({ course, firstLessonId }: { course: Course; firstL
       .catch(() => {});
   }, [course.id]);
 
+  const allLessons = course.sections.flatMap((s) => s.lessons);
+  const totalLessons = allLessons.length;
+  const completedCount = allLessons.filter((l) => completedLessons.has(l.id)).length;
+  const allDone = totalLessons > 0 && completedCount === totalLessons;
   const isCompleted = activeLessonId ? completedLessons.has(activeLessonId) : false;
 
   const toggleComplete = async () => {
@@ -123,6 +127,36 @@ export function LessonViewer({ course, firstLessonId }: { course: Course; firstL
                 {isCompleted ? "✓ Completed" : "Mark as Complete"}
               </button>
             </div>
+
+            {/* Certificate */}
+            {allDone && (
+              <div className="mb-8 p-5 bg-emerald-50 border border-emerald-200 rounded-2xl">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center">
+                      <span className="text-xl">🎓</span>
+                    </div>
+                    <div>
+                      <p className="font-bold text-emerald-800">Course Complete!</p>
+                      <p className="text-xs text-emerald-600">You&apos;ve completed all {totalLessons} lessons</p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => {
+                      const cert = `Idioma Certificate of Completion\n\nThis certifies that\n\nDEMO USER\n\nhas successfully completed\n\n${course.title}\n\nDate: ${new Date().toLocaleDateString()}\n\nidioma.dev`;
+                      const blob = new Blob([cert], { type: "text/plain" });
+                      const url = URL.createObjectURL(blob);
+                      const a = document.createElement("a");
+                      a.href = url; a.download = `Idioma-Certificate-${course.id}.txt`;
+                      a.click(); URL.revokeObjectURL(url);
+                    }}
+                    className="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-2.5 rounded-xl transition-all text-sm shadow-lg shadow-emerald-500/20"
+                  >
+                    Download Certificate
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* Vocab */}
             {activeLesson.vocab.length > 0 && (
