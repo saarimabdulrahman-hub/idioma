@@ -27,10 +27,7 @@ export async function POST(req: NextRequest) {
 
     // Check if Stripe is configured
     if (!process.env.STRIPE_SECRET_KEY || process.env.STRIPE_SECRET_KEY === "sk_test_placeholder") {
-      return NextResponse.json({
-        error: "Payment system is not configured yet. Stripe API keys are needed.",
-        url: `/${session.user.email ? "en" : "en"}/dashboard/my-courses/${courseId}?demo=true`,
-      });
+      return NextResponse.json({ error: "Payment system is not configured yet. Add Stripe API keys to .env" });
     }
 
     const stripeSession = await stripe.checkout.sessions.create({
