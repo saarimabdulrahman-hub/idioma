@@ -15,6 +15,7 @@ export function SignupForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState(searchParams.get("email") || "");
   const [password, setPassword] = useState("");
+  const role = searchParams.get("role") || "STUDENT";
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -27,7 +28,7 @@ export function SignupForm() {
     const res = await fetch("/api/auth/signup", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, password }),
+      body: JSON.stringify({ name, email, password, role }),
     });
 
     const data = await res.json();
@@ -142,7 +143,7 @@ export function SignupForm() {
         <p className="text-sm text-slate-500">
           {t("signup.hasAccount")}{" "}
           <a
-            href={`/${locale}/`}
+            href={`/${locale}/login`}
             className="text-teal-400 hover:text-teal-300 font-semibold transition-colors"
           >
             {t("signup.signIn")}

@@ -14,8 +14,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
 
-        // Hardcoded user for development
+        // Hardcoded user for development only
         if (
+          process.env.NODE_ENV !== "production" &&
           credentials.email === "demo@idioma.dev" &&
           credentials.password === "password123"
         ) {

@@ -4,7 +4,7 @@ import { hashPassword } from "@/lib/password";
 
 export async function POST(req: NextRequest) {
   try {
-    const { name, email, password } = await req.json();
+    const { name, email, password, role } = await req.json();
 
     if (!email || !password || password.length < 8) {
       return NextResponse.json(
@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
         name: name || email.split("@")[0],
         email,
         passwordHash,
-        role: "STUDENT",
+        role: role === "INSTRUCTOR" ? "INSTRUCTOR" : "STUDENT",
       },
     });
 

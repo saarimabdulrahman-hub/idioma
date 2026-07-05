@@ -29,12 +29,16 @@ export async function POST(req: NextRequest) {
     data: { userId: user.id, token, expiresAt },
   });
 
-  // In production, send email. For dev, return token in response.
   const resetUrl = `${process.env.NEXTAUTH_URL}/en/reset-password?token=${token}`;
+
+  // Send email
+  const { sendEmail, getPasswordResetEmail } = await import("@/lib/email");
+  const { subject, html } = getPasswordResetEmail(resetUrl);
+  const emailResult = await sendEmail({ to: email, subject, html });
 
   return NextResponse.json({
     success: true,
-    message: "Password reset link generated.",
-    resetUrl,
+    message: "If the email exists, a reset link has been sent.",
+    ...(emailResult.dev ? { resetUrl } : {}),
   });
 }

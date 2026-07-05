@@ -5,6 +5,10 @@
   --color-foreground: var(--foreground);
   --color-sidebar-from: #0f172a;
   --color-sidebar-to: #1e293b;
+  --color-navy-950: #060b18;
+  --color-navy-900: #0b1121;
+  --color-navy-800: #131b30;
+  --color-navy-700: #1a2540;
 }
 
 :root {
