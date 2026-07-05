@@ -104,7 +104,7 @@ export default function ResetPasswordPage() {
                   />
                 </div>
                 <button type="submit" disabled={loading}
-                  className="w-full h-12 bg-zinc-900 hover:bg-zinc-800 disabled:opacity-50 text-white font-semibold rounded-xl transition-all text-sm">
+                  className="w-full h-12 bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white font-semibold rounded-xl transition-all text-sm shadow-lg shadow-teal-500/20">
                   {loading ? "Resetting..." : "Reset Password"}
                 </button>
               </form>

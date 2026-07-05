@@ -1,7 +1,7 @@
 import { ButtonHTMLAttributes } from "react";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "ghost" | "danger" | "outline";
   size?: "sm" | "md" | "lg";
 }
 
@@ -12,18 +12,26 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
-  const base = "font-semibold rounded transition-colors disabled:opacity-50 cursor-pointer";
+  const base =
+    "inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed";
 
   const variants: Record<string, string> = {
-    primary: "bg-red-600 hover:bg-red-700 text-white",
-    secondary: "bg-navy-700 hover:bg-slate-600 text-white",
-    ghost: "bg-transparent hover:bg-navy-800 text-white border border-slate-600",
+    primary:
+      "bg-teal-600 hover:bg-teal-500 text-white shadow-lg shadow-teal-500/20 hover:shadow-xl hover:shadow-teal-500/30",
+    secondary:
+      "bg-zinc-900 hover:bg-zinc-800 text-white shadow-sm",
+    ghost:
+      "bg-white/10 hover:bg-white/20 text-white border border-white/10",
+    danger:
+      "bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-500/20",
+    outline:
+      "border border-zinc-300 hover:border-zinc-400 text-zinc-700 hover:text-zinc-900 bg-white hover:bg-zinc-50",
   };
 
   const sizes: Record<string, string> = {
-    sm: "px-4 py-1.5 text-sm",
-    md: "px-6 py-2.5 text-base",
-    lg: "px-8 py-3.5 text-lg",
+    sm: "px-3.5 py-1.5 text-xs",
+    md: "px-5 py-2.5 text-sm",
+    lg: "px-8 py-3.5 text-base",
   };
 
   return (

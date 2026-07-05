@@ -68,7 +68,7 @@ export function LoginForm() {
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-red-600/10 border border-red-600/20 text-red-400 rounded-xl px-4 py-3 mb-6 text-sm"
+          className="bg-red-50 border border-red-200 text-red-600 rounded-xl px-4 py-3 mb-6 text-sm"
         >
           {error}
         </motion.div>
@@ -134,7 +134,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full h-12 bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white font-semibold rounded-xl transition-all hover:shadow-lg hover:shadow-red-600/20 active:scale-[0.99] mt-2"
+          className="w-full h-12 bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white font-semibold rounded-xl transition-all shadow-lg shadow-teal-500/20 hover:shadow-xl hover:shadow-teal-500/30 active:scale-[0.98] mt-2"
         >
           {loading ? t("login.signingIn") : t("login.signIn")}
         </button>
