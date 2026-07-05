@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { motion } from "framer-motion";
 import { Icon } from "@/components/ui/Icons";
+import { CourseThumbnail } from "@/components/ui/CourseThumbnail";
 
 interface CourseCard {
   id: string; title: string; language: string; level: string;
@@ -165,14 +166,10 @@ export function LandingContent() {
                     href={`/${locale}/marketplace/${course.id}`}
                     className="group block bg-white rounded-2xl border border-zinc-200/80 overflow-hidden hover:shadow-xl hover:shadow-zinc-200/70 hover:-translate-y-1 transition-all duration-200 shadow-sm"
                   >
-                    {/* Thumbnail — colored gradient per language */}
-                    <div className={`h-40 flex items-center justify-center relative ${
-                      course.language === "German" ? "bg-gradient-to-br from-amber-600 to-orange-700" :
-                      course.language === "French" ? "bg-gradient-to-br from-indigo-600 to-blue-700" :
-                      course.language === "Spanish" ? "bg-gradient-to-br from-red-500 to-rose-600" :
-                      course.language === "Japanese" ? "bg-gradient-to-br from-rose-500 to-pink-600" :
-                      "bg-gradient-to-br from-slate-600 to-slate-700"
-                    }`}>
+                    {/* Thumbnail */}
+                    <div className="h-40">
+                      <CourseThumbnail language={course.language} />
+                    </div>
                       <span className="text-5xl opacity-30">{FLAGS[course.language] || "📚"}</span>
                       <span className="absolute top-3 left-3 bg-black/40 backdrop-blur-sm text-xs font-bold px-2.5 py-1 rounded-lg text-white">
                         {course.level}

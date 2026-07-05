@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Icon } from "@/components/ui/Icons";
+import { CourseThumbnail } from "@/components/ui/CourseThumbnail";
 
 interface CourseCard {
   id: string;
@@ -138,13 +139,8 @@ export default function MarketplacePage() {
                 className="group block bg-navy-900/60 border border-navy-800/50 rounded-2xl overflow-hidden hover:border-navy-700 hover:bg-navy-900/80 transition-all"
               >
                 {/* Thumbnail */}
-                <div className="h-44 bg-gradient-to-br from-navy-800 to-navy-900 flex items-center justify-center relative overflow-hidden">
-                  <span className="text-6xl opacity-30 group-hover:opacity-40 transition-opacity">
-                    {FLAGS[course.language] || "📚"}
-                  </span>
-                  <span className="absolute top-3 right-3 bg-black/60 backdrop-blur-sm text-xs font-bold px-2.5 py-1 rounded-lg text-slate-300">
-                    {course.level}
-                  </span>
+                <div className="h-44">
+                  <CourseThumbnail language={course.language} />
                 </div>
                 <div className="p-4">
                   <h3 className="font-semibold group-hover:text-red-400 transition-colors line-clamp-2 leading-snug">
