@@ -1,19 +1,17 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { ThemeId, THEMES, getThemeStyles } from "@/lib/themes";
+import { ThemeId, THEMES } from "@/lib/themes";
 
 interface ThemeContextType {
   theme: ThemeId;
   setTheme: (t: ThemeId) => void;
-  styles: Record<string, string>;
   themeLabel: string;
 }
 
 const ThemeContext = createContext<ThemeContextType>({
   theme: "parchment",
   setTheme: () => {},
-  styles: getThemeStyles("parchment"),
   themeLabel: "Warm Parchment",
 });
 
@@ -32,19 +30,15 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     localStorage.setItem("idioma-theme", t);
   };
 
-  const styles = getThemeStyles(theme);
+  // Apply data-theme attribute to <html>
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
   const themeLabel = THEMES.find((t) => t.id === theme)?.label || "Warm Parchment";
 
-  // Apply CSS variables to document
-  useEffect(() => {
-    const root = document.documentElement;
-    Object.entries(styles).forEach(([key, value]) => {
-      root.style.setProperty(key, value);
-    });
-  }, [styles]);
-
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, styles, themeLabel }}>
+    <ThemeContext.Provider value={{ theme, setTheme, themeLabel }}>
       {children}
     </ThemeContext.Provider>
   );
