@@ -1,6 +1,7 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { Icon } from "@/components/ui/Icons";
+import { RecommendationsList } from "@/components/ai/RecommendationsList";
 import Link from "next/link";
 
 export default async function DashboardPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -338,6 +339,25 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
           )}
         </div>
       </div>
+
+      {/* AI Recommendations */}
+      <Recommendations locale={locale} />
     </div>
   );
 }
+
+function Recommendations({ locale }: { locale: string }) {
+  return (
+    <div className="bg-white rounded-2xl border border-zinc-100 shadow-sm p-6 relative overflow-hidden mt-6">
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 via-teal-500 to-violet-500" />
+      <div className="flex items-center justify-between mb-4">
+        <div>
+          <h3 className="text-base font-semibold text-zinc-900">Recommended For You</h3>
+          <p className="text-xs text-zinc-400 mt-0.5">Based on your learning history</p>
+        </div>
+      </div>
+      <RecommendationsList locale={locale} />
+    </div>
+  );
+}
+

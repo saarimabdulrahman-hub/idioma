@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icons";
+import { AIAssistant } from "@/components/ai/AIAssistant";
 
 interface Vocab { id: string; word: string; translation: string }
 interface Exercise { id: string; prompt: string; answerKey: string }
@@ -13,7 +14,7 @@ interface Lesson {
   vocab: Vocab[]; exercises: Exercise[];
 }
 interface Section { id: string; title: string; lessons: Lesson[] }
-interface Course { id: string; title: string; sections: Section[] }
+interface Course { id: string; title: string; language: string; level: string; sections: Section[] }
 
 export function LessonViewer({ course, firstLessonId }: { course: Course; firstLessonId: string | undefined }) {
   const params = useParams();
@@ -206,6 +207,13 @@ export function LessonViewer({ course, firstLessonId }: { course: Course; firstL
           </div>
         )}
       </div>
+
+      <AIAssistant
+        language={course.language}
+        level={course.level}
+        lessonTitle={activeLesson?.title || "General"}
+        vocab={activeLesson?.vocab.map((v: any) => v.word) || []}
+      />
     </div>
   );
 }
