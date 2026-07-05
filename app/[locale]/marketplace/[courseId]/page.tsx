@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/ui/Icons";
 import { BuyButton } from "./BuyButton";
+import { EnrollButton } from "./EnrollButton";
 import { ReviewsSection } from "@/components/course/ReviewsSection";
 
 interface PageProps { params: Promise<{ courseId: string; locale: string }>; }
@@ -150,7 +151,10 @@ export default async function CourseDetailPage({ params }: PageProps) {
                 Go to Course <Icon name="arrow-right" className="w-4 h-4" />
               </a>
             ) : (
-              <BuyButton courseId={course.id} userId={userId} />
+              <div className="space-y-3">
+                <BuyButton courseId={course.id} userId={userId} />
+                <EnrollButton courseId={course.id} userId={userId} locale={locale} />
+              </div>
             )}
 
             <div className="mt-6 pt-6 border-t border-zinc-200 space-y-3 text-sm">
