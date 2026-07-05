@@ -26,6 +26,9 @@ model User {
   resetTokens     PasswordResetToken[]
   lessonProgress  LessonProgress[]
   quizAttempts    QuizAttempt[]
+  wishlistItems   WishlistItem[]
+  learningGoal    LearningGoal?
+  lastVisited     LastVisited[]
 
   @@map("users")
 }
@@ -98,6 +101,8 @@ model Course {
   reviews         Review[]
   lessonProgress  LessonProgress[]
   quizAttempts    QuizAttempt[]
+  wishlistItems   WishlistItem[]
+  lastVisited     LastVisited[]
 
   @@map("courses")
 }
@@ -127,6 +132,7 @@ model Lesson {
   vocab           LessonVocab[]
   exercises       LessonExercise[]
   lessonProgress  LessonProgress[]
+  lastVisited     LastVisited[]
 
   @@map("lessons")
 }
@@ -239,4 +245,46 @@ model QuizAttempt {
   course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
   @@map("quiz_attempts")
+}
+
+model WishlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@map("wishlist_items")
+}
+
+model LearningGoal {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  weeklyMinutes  Int      @default(60)
+  currentMinutes Int      @default(0)
+  streak         Int      @default(0)
+  lastActiveDate DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("learning_goals")
+}
+
+model LastVisited {
+  id        String   @id @default(cuid())
+  userId    String
+  lessonId  String
+  courseId  String
+  visitedAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@map("last_visited")
 }

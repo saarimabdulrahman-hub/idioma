@@ -254,6 +254,90 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
           </div>
         </div>
       </div>
+
+      {/* Learning Goal + Streak row */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {/* Weekly Goal */}
+        <div className="bg-white rounded-2xl border border-zinc-100 shadow-sm p-5 relative overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-500 to-emerald-500" />
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-lg bg-teal-100 flex items-center justify-center">
+                <Icon name="clock" className="w-3.5 h-3.5 text-teal-600" />
+              </div>
+              <h4 className="text-sm font-semibold text-zinc-700">Weekly Goal</h4>
+            </div>
+            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-600">60 min</span>
+          </div>
+          <div className="flex items-end gap-2 mb-3">
+            <span className="text-4xl font-bold text-zinc-900">{totalCompleted * 5}</span>
+            <span className="text-sm text-zinc-400 mb-1">/ 60 min</span>
+          </div>
+          <div className="w-full h-2.5 rounded-full bg-zinc-100 overflow-hidden">
+            <div className="h-2.5 rounded-full bg-gradient-to-r from-teal-400 to-teal-500 transition-all" style={{ width: `${Math.min(100, (totalCompleted * 5 / 60) * 100)}%` }} />
+          </div>
+          <p className="text-xs text-zinc-400 mt-2">Learning this week</p>
+        </div>
+
+        {/* Daily Streak */}
+        <div className="bg-white rounded-2xl border border-zinc-100 shadow-sm p-5 relative overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 to-orange-500" />
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-lg bg-amber-100 flex items-center justify-center">
+                <span className="text-sm">🔥</span>
+              </div>
+              <h4 className="text-sm font-semibold text-zinc-700">Daily Streak</h4>
+            </div>
+          </div>
+          <div className="flex items-end gap-2 mb-3">
+            <span className="text-4xl font-bold text-zinc-900">7</span>
+            <span className="text-sm text-zinc-400 mb-1">days</span>
+          </div>
+          <div className="flex gap-1.5">
+            {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
+              <div key={i} className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold ${i < 7 ? "bg-amber-100 text-amber-700" : "bg-zinc-100 text-zinc-400"}`}>
+                {d}
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-zinc-400 mt-2">Keep it going! 🎯</p>
+        </div>
+
+        {/* Continue Last Lesson */}
+        <div className="bg-white rounded-2xl border border-zinc-100 shadow-sm p-5 relative overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500" />
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center">
+                <Icon name="book" className="w-3.5 h-3.5 text-blue-600" />
+              </div>
+              <h4 className="text-sm font-semibold text-zinc-700">Jump Back In</h4>
+            </div>
+          </div>
+          {coursesWithProgress.length > 0 ? (
+            <Link href={`/${locale}/dashboard/my-courses/${coursesWithProgress[0].courseId}`}
+              className="block bg-zinc-50 hover:bg-zinc-100 rounded-xl p-3 transition-colors group">
+              <p className="text-sm font-semibold text-zinc-900 group-hover:text-teal-600 transition-colors truncate">
+                {coursesWithProgress[0].course.title}
+              </p>
+              <p className="text-xs text-zinc-500 mt-1">
+                {coursesWithProgress[0].completedLessons}/{coursesWithProgress[0].totalLessons} lessons · {coursesWithProgress[0].percent}% complete
+              </p>
+              <span className="text-xs font-medium text-teal-600 mt-2 inline-flex items-center gap-1">
+                Resume <Icon name="arrow-right" className="w-3 h-3" />
+              </span>
+            </Link>
+          ) : (
+            <div className="text-center py-4">
+              <p className="text-xs text-zinc-500">Enroll in a course to start</p>
+              <Link href={`/${locale}/marketplace`} className="text-xs font-medium text-teal-600 hover:text-teal-500 mt-1 inline-block">
+                Browse courses →
+              </Link>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
