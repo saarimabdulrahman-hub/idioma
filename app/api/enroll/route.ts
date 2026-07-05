@@ -9,6 +9,12 @@ export async function POST(req: NextRequest) {
   }
 
   const userId = (session.user as any).id;
+
+  // Dev-only: only demo user can enroll for free
+  if (session.user?.email !== "demo@idioma.dev") {
+    return NextResponse.json({ error: "Use Buy Now to purchase this course" }, { status: 403 });
+  }
+
   const { courseId } = await req.json();
 
   const course = await prisma.course.findUnique({ where: { id: courseId } });
