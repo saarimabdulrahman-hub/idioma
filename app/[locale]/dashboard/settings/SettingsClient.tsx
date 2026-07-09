@@ -17,6 +17,7 @@ interface SettingsClientProps {
 export function SettingsClient({ user, subscription }: SettingsClientProps) {
   const [name, setName] = useState(user?.name || "");
   const [saved, setSaved] = useState(false);
+  const [billingLoading, setBillingLoading] = useState(false);
 
   const handleSave = async () => {
     await fetch("/api/user/profile", {
@@ -26,6 +27,19 @@ export function SettingsClient({ user, subscription }: SettingsClientProps) {
     });
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
+  };
+
+  const handleManageBilling = async () => {
+    setBillingLoading(true);
+    try {
+      const res = await fetch("/api/stripe/portal", { method: "POST" });
+      const data = await res.json();
+      if (data.url) {
+        window.location.href = data.url;
+      }
+    } catch {
+      setBillingLoading(false);
+    }
   };
 
   return (
@@ -61,7 +75,7 @@ export function SettingsClient({ user, subscription }: SettingsClientProps) {
               <span className="text-slate-400">Status:</span>{" "}
               <span
                 className={
-                  subscription.status === "ACTIVE"
+                  subscription.status === "ACTIVE" || subscription.status === "TRIALING"
                     ? "text-green-400"
                     : "text-yellow-400"
                 }
@@ -75,12 +89,25 @@ export function SettingsClient({ user, subscription }: SettingsClientProps) {
                 {new Date(subscription.currentPeriodEndsAt).toLocaleDateString()}
               </p>
             )}
-            <Button variant="ghost" size="sm" className="mt-2">
-              Manage Billing →
-            </Button>
+            {subscription.status === "ACTIVE" || subscription.status === "TRIALING" ? (
+              <Button variant="ghost" size="sm" onClick={handleManageBilling} disabled={billingLoading} className="mt-2">
+                {billingLoading ? "Loading..." : "Manage Billing →"}
+              </Button>
+            ) : (
+              <a href="/signup/plan">
+                <Button variant="ghost" size="sm" className="mt-2">
+                  Upgrade Plan →
+                </Button>
+              </a>
+            )}
           </div>
         ) : (
-          <p className="text-slate-400 text-sm">No active subscription.</p>
+          <div>
+            <p className="text-slate-400 text-sm mb-3">No active subscription.</p>
+            <a href="/signup/plan">
+              <Button size="sm">Choose a Plan</Button>
+            </a>
+          </div>
         )}
       </div>
     </div>

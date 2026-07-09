@@ -14,24 +14,37 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
 
-        // Hardcoded user for development only
+        const email = credentials.email as string;
+
+        // Rate limit: 5 login attempts per minute per email
+        const { rateLimit } = await import("./rate-limit");
+        const rl = rateLimit(`login:${email}`, 5, 60000);
+        if (!rl.allowed) return null;
+
+        // Demo credentials — only active with explicit opt-in via ALLOW_DEMO_LOGIN env var
         if (
-          process.env.NODE_ENV !== "production" &&
-          credentials.email === "demo@idioma.dev" &&
+          process.env.ALLOW_DEMO_LOGIN === "true" &&
+          email === "demo@idioma.dev" &&
           credentials.password === "password123"
         ) {
-          return {
-            id: "demo-user",
-            email: "demo@idioma.dev",
-            name: "Demo User",
-            role: "STUDENT",
-          } as any;
+          const demoUser = await prisma.user.findUnique({
+            where: { email: "demo@idioma.dev" },
+          });
+          if (demoUser) {
+            return {
+              id: demoUser.id,
+              email: demoUser.email,
+              name: demoUser.name,
+              image: demoUser.image,
+              role: demoUser.role,
+            } as any;
+          }
         }
 
         // DB lookup
         try {
           const user = await prisma.user.findUnique({
-            where: { email: credentials.email as string },
+            where: { email },
           });
 
           if (!user) return null;

@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { PlanSelector } from "@/components/auth/PlanSelector";
 
 export default function PlanPage() {
-  redirect("/dashboard");
+  return <PlanSelector />;
 }

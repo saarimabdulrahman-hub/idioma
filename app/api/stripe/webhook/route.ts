@@ -5,14 +5,18 @@ import { headers } from "next/headers";
 
 export async function POST(req: NextRequest) {
   const body = await req.text();
-  const signature = (await headers()).get("stripe-signature")!;
+  const signature = (await headers()).get("stripe-signature");
+
+  if (!signature) {
+    return NextResponse.json({ error: "Missing Stripe signature" }, { status: 400 });
+  }
 
   let event;
   try {
     event = stripe.webhooks.constructEvent(
       body,
       signature,
-      process.env.STRIPE_WEBHOOK_SECRET!
+      process.env.STRIPE_WEBHOOK_SECRET || ""
     );
   } catch {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
@@ -21,68 +25,74 @@ export async function POST(req: NextRequest) {
   switch (event.type) {
     case "checkout.session.completed": {
       const session = event.data.object;
-      const metadata = session.metadata!;
+      const metadata = session.metadata;
 
-      // Course purchase (one-time payment)
+      if (!metadata?.userId) {
+        console.error("[webhook] Missing userId in session metadata", session.id);
+        return NextResponse.json({ error: "Missing metadata" }, { status: 400 });
+      }
+
+      // Course purchase (one-time payment) — idempotent via upsert
       if (metadata.courseId) {
         const { userId, courseId } = metadata;
-        const amount = (session as any).amount_total || 0;
+        const amount = session.amount_total || 0;
 
-        await prisma.enrollment.create({
-          data: {
-            userId,
-            courseId,
-            price: amount,
-          },
+        await prisma.enrollment.upsert({
+          where: { userId_courseId: { userId, courseId } },
+          create: { userId, courseId, price: amount },
+          update: { price: amount },
         });
 
-        // Add course vocab as SRS cards for the student
-        const course = await prisma.course.findUnique({
-          where: { id: courseId },
-          include: {
-            sections: {
-              include: { lessons: { include: { vocab: true } } },
+        // Import course vocab as SRS cards (only if none exist yet — prevents duplicates on retry)
+        const existingCards = await prisma.sRSCard.count({ where: { userId } });
+        if (existingCards === 0) {
+          const course = await prisma.course.findUnique({
+            where: { id: courseId },
+            include: {
+              sections: {
+                include: { lessons: { include: { vocab: true } } },
+              },
             },
-          },
-        });
+          });
 
-        if (course) {
-          const vocabPairs = course.sections
-            .flatMap((s) => s.lessons)
-            .flatMap((l) => l.vocab)
-            .map((v) => ({ front: v.word, back: v.translation }));
+          if (course) {
+            const vocabPairs = course.sections
+              .flatMap((s) => s.lessons)
+              .flatMap((l) => l.vocab)
+              .map((v) => ({ front: v.word, back: v.translation }));
 
-          if (vocabPairs.length > 0) {
-            await prisma.sRSCard.createMany({
-              data: vocabPairs.map((v) => ({
-                userId,
-                front: v.front,
-                back: v.back,
-                dueDate: new Date(),
-                lastReview: new Date(),
-              })),
-            });
+            if (vocabPairs.length > 0) {
+              await prisma.sRSCard.createMany({
+                data: vocabPairs.map((v) => ({
+                  userId,
+                  front: v.front,
+                  back: v.back,
+                  dueDate: new Date(),
+                  lastReview: new Date(),
+                })),
+              });
+            }
           }
         }
         break;
       }
 
-      // Subscription checkout
-      const { userId, planId, billingCycle } = metadata;
+      // Subscription checkout — idempotent via upsert
+      const { planId, billingCycle } = metadata;
       await prisma.subscription.upsert({
-        where: { userId },
+        where: { userId: metadata.userId },
         create: {
-          userId,
-          tier: planId,
-          billingCycle,
+          userId: metadata.userId,
+          tier: planId || "STARTER",
+          billingCycle: billingCycle || "MONTHLY",
           stripeCustomerId: session.customer as string,
           stripeSubscriptionId: session.subscription as string,
           status: "TRIALING",
           trialEndsAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
         },
         update: {
-          tier: planId,
-          billingCycle,
+          tier: planId || "STARTER",
+          billingCycle: billingCycle || "MONTHLY",
           stripeSubscriptionId: session.subscription as string,
           status: "TRIALING",
         },
@@ -92,7 +102,13 @@ export async function POST(req: NextRequest) {
 
     case "customer.subscription.updated": {
       const subscription = event.data.object;
-      const { userId } = subscription.metadata;
+      const subMetadata = subscription.metadata as Record<string, string> | null;
+      const userId = subMetadata?.userId;
+
+      if (!userId) {
+        console.error("[webhook] Missing userId in subscription metadata", subscription.id);
+        break;
+      }
 
       let status: string;
       switch (subscription.status) {
@@ -112,9 +128,7 @@ export async function POST(req: NextRequest) {
         where: { userId, stripeSubscriptionId: subscription.id },
         data: {
           status,
-          currentPeriodEndsAt: new Date(
-            (subscription as any).current_period_end * 1000
-          ),
+          currentPeriodEndsAt: new Date(subscription.current_period_end * 1000),
         },
       });
       break;
@@ -122,12 +136,15 @@ export async function POST(req: NextRequest) {
 
     case "customer.subscription.deleted": {
       const subscription = event.data.object;
-      const { userId } = subscription.metadata;
+      const subMetadata = subscription.metadata as Record<string, string> | null;
+      const userId = subMetadata?.userId;
 
-      await prisma.subscription.updateMany({
-        where: { userId, stripeSubscriptionId: subscription.id },
-        data: { status: "CANCELED" },
-      });
+      if (userId) {
+        await prisma.subscription.updateMany({
+          where: { userId, stripeSubscriptionId: subscription.id },
+          data: { status: "CANCELED" },
+        });
+      }
       break;
     }
   }

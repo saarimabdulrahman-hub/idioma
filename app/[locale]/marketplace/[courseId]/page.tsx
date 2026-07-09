@@ -153,7 +153,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
             ) : (
               <div className="space-y-3">
                 <BuyButton courseId={course.id} userId={userId} />
-                <EnrollButton courseId={course.id} userId={userId} locale={locale} />
+                <EnrollButton courseId={course.id} userId={userId} locale={locale} price={course.price} />
               </div>
             )}
 

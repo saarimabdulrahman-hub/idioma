@@ -39,6 +39,13 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    // Send welcome email (fire-and-forget — don't block signup)
+    const { sendEmail, getWelcomeEmail } = await import("@/lib/email");
+    const { subject, html } = getWelcomeEmail(user.name || email);
+    sendEmail({ to: user.email, subject, html }).catch((e) =>
+      console.error("[EMAIL] Welcome email failed:", e.message)
+    );
+
     return NextResponse.json({
       user: { id: user.id, email: user.email, name: user.name },
     });

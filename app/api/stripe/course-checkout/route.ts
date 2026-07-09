@@ -25,11 +25,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "You are already enrolled in this course." }, { status: 409 });
     }
 
-    // Check if Stripe is configured
-    if (!process.env.STRIPE_SECRET_KEY || process.env.STRIPE_SECRET_KEY === "sk_test_placeholder") {
-      return NextResponse.json({ error: "Payment system is not configured yet. Add Stripe API keys to .env" });
-    }
-
     const stripeSession = await stripe.checkout.sessions.create({
       mode: "payment",
       payment_method_types: ["card"],
@@ -50,6 +45,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ url: stripeSession.url });
   } catch (e: any) {
     console.error("Checkout error:", e.message);
-    return NextResponse.json({ error: "Payment system unavailable. Stripe keys not configured." }, { status: 500 });
+
+    // Stripe authentication error — keys not configured or invalid
+    if (e.type === "StripeAuthenticationError") {
+      return NextResponse.json(
+        { error: "Payment system is not configured. Please contact support." },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json(
+      { error: "Unable to create checkout session. Please try again." },
+      { status: 500 }
+    );
   }
 }
